@@ -1,23 +1,25 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web Labs Starter</title>
-</head>
-<body>
-  <header class="u-header">
-    <nav class="u-nav">
-      <a href="#" class="u-logo">MySite</a>
-      <ul class="u-menu">
-        <li><a href="#/home">Home</a></li>
-        <li><a href="#/list">List</a></li>
-        <li><a href="#/about">About</a></li>
-      </ul>
-    </nav>
-  </header>
-  <main id="app"></main>
-  <footer class="u-footer">© 2025</footer>
-  <script type="module" src="/src/js/main.js"></script>
-</body>
-</html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Your ingredients, chef-quality meals with SavorAI, your recipe and pantry planning companion."><title>Your ingredients, chef-quality meals | SavorAI</title></head>
+<body class="page page--index">
+<%- include('./src/templates/header.ejs', { page: 'index' }) %>
+<main class="page__main" id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-title"><p>AI-powered recipe discovery</p><h1 id="hero-title" data-i18n="home.title">Turn Your Fridge Ingredients into Chef-Quality Meals</h1><p>Find recipes that fit your pantry, dietary preferences, and cooking time.</p>
+<form class="recipe-search" action="./recipes.html" method="get" role="search"><label for="home-search">What ingredients do you have?</label><input id="home-search" name="q" type="search" placeholder="Salmon, rice, spinach" maxlength="120"><button type="submit" data-i18n="search.submit">Explore recipes</button></form>
+<a href="./pantry.html">Open AI Pantry Studio</a></section>
+<section class="featured" aria-labelledby="featured-title"><h2 id="featured-title">Chef's Daily AI Selection</h2><div class="recipe-grid">
+<% for (const recipe of recipes.slice(0,1)) { %>
+<%- include('./src/templates/card.ejs', { recipe }) %>
+<% } %>
+</div></section>
+<section class="popular" aria-labelledby="popular-title"><h2 id="popular-title" data-i18n="home.popular">Popular Dishes Generated This Week</h2><div class="recipe-grid">
+<% for (const recipe of recipes.slice(1,4)) { %>
+<%- include('./src/templates/card.ejs', { recipe }) %>
+<% } %>
+</div><a href="./recipes.html">Explore all recipes</a></section>
+<section class="how-it-works" aria-labelledby="steps-title"><h2 id="steps-title">How SavorAI Transforms Your Kitchen</h2><ol><li><h3>Log your ingredients</h3><p>Tell us what is in your fridge and pantry.</p></li><li><h3>Set dietary preferences</h3><p>Choose the flavors and requirements that suit you.</p></li><li><h3>Cook with a guide</h3><p>Follow simple steps and enjoy your meal.</p></li></ol></section>
+<aside class="pantry-callout" aria-labelledby="callout-title"><h2 id="callout-title">Ready to turn leftovers into dinner?</h2><a href="./pantry.html">Plan a pantry meal</a></aside>
+</main>
+<%- include('./src/templates/footer.ejs') %>
+</body></html>

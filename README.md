@@ -1,108 +1,47 @@
-# Web Labs Starter (Vite + json-server)
+# SavorAI — Lab 2
 
-A forkable starter for a 4-lab web course (HTML, SCSS, JS + API).
-- **No UI frameworks**; SCSS with mixins & functions.
-- **ES Modules**, simple class-based structure.
-- **json-server** bundled for mock API.
-- **ESLint** preconfigured.
+Semantic, unstyled HTML for a recipe finder, based on the supplied SavorAI design.
 
-[API documentation](./api/API_MAP.md)
+## Run
 
-## Quick start
-```bash
-npm install
-npm run dev:vite
-```
-- App: http://localhost:5173
-- API: http://localhost:5174
+Use Node.js 22.12+ and npm. Run `npm ci`, then `npm run dev`.
+Run `npm run build` for production and `npm run preview` to inspect `dist`.
+Run `npm run lint` for ESLint. Run `npm run api` for the starter mock API (Lab 4).
 
-## Scripts Vite
-- `npm run dev:vite` – starts Vite + json-server concurrently
-- `npm run build:vite` – builds for production
-- `npm run preview:vite` – preview build locally
-- `npm run lint` – run ESLint
+## Pages
 
-## Scripts Webpack
-- `npm run dev:webpack` – starts Webpack + json-server concurrently
-- `npm run build:webpack` – builds for production
-- `npm run preview:webpack` – preview build locally
-- `npm run lint` – run ESLint
+- `index.html`: Home, featured recipes, and introduction.
+- `recipes.html`: Catalog with search and filter form.
+- `collections.html`: Example favorites, weekly meal table, grocery checklist.
+- `pantry.html`: Pantry form, meal preferences, and recipe inspiration.
 
-## Folder structure
-```
-public/
-src/
-  assets/
-  styles/        # SCSS 7–1 architecture
-    abstracts/   # _variables.scss, _functions.scss, _mixins.scss
-    base/        # _reset.scss, _typography.scss
-    components/  # _button.scss, _card.scss ...
-    layout/      # _grid.scss, _header.scss, _footer.scss
-    pages/       # _home.scss, _list.scss, ...
-    themes/
-    vendors/
-    main.scss
-  js/
-    api/
-      http.js        # axios instance
-      endpoints.js   # REST endpoints
-    core/
-      store.js       # minimal state/pubsub
-      utils.js
-    components/
-      # class-based components (ListView, Paginator, etc.)
-    pages/
-      # controllers per route/page
-    main.js
-  index.html
-vite.config.js
-.eslintrc.cjs
-DEVLOG.md
-Prompts.md
-```
+## Lab 2 criteria
 
----
+Four English-language pages have semantic landmarks, relative navigation, BEM classes,
+skip links, labeled controls, native form validation, responsive WebP images,
+and Recipe microdata. EJS partials share header, footer, and recipe cards.
+`data-i18n` keys prepare common interface text for a later translation layer.
+`src/data/recipes.json` is build-time sample content, not the Lab 4 API implementation.
+Photos were extracted from the supplied SVG; no remote images are required.
 
-## LAB 1 – Figma (Web + Mobile), 4 pages (BEGINNER-FRIENDLY)
-**Goal:** build simple desktop & mobile mockups and reusable elements.
+EJS executes in Vite during development and build. Published pages are static HTML.
+Styles deliberately remain disconnected until Lab 3; existing SCSS is starter material.
+Lab 4 will add API data, interactive filtering, pagination, saved state, and routing.
+Current filters submit native GET forms; they do not filter the sample catalog yet.
+Pantry image recognition and real AI services are outside the current prototype.
 
-### Required (6 pts)
-1) Colors: pick 3–5 main colors (background, text, accent).  
-2) Fonts: define 2 text styles (Headings, Body).  
-3) Components: Button (default + hover), Input (default).  
-4) Grids: 12-col (desktop ≥1280px), 4-col (mobile 360–390px).  
-5) Pages: Design **4 pages** in both desktop & mobile.
+## GitHub Pages
 
-### Optional (to 8 pts)
-6) Use Auto layout on sections (cards, lists, forms).  
-7) Create a small library: buttons, inputs, cards.
+Push to your own repository on `main`. Under Settings → Pages, choose GitHub Actions.
+The included workflow publishes `dist`; relative asset URLs support repository subpaths.
+The workflow has not been run remotely yet. A published preview is required for submission.
+GitHub Pages hosts static files; json-server will require separate hosting for Lab 4.
 
-### Bonus (to 10–12 pts)
-8) Prototype one flow (e.g., Search → Details → Form).  
-9) Basic accessibility: check color contrast, add focus state.
+## Structure
 
-**Submit:** Figma view link + short description of pages and chosen colors/fonts.
-
----
-
-## LAB 2 – HTML & Semantics (skeleton)
-- 4 pages with semantic tags (header/nav/main/section/article/aside/footer).
-- Accessible images (alt), forms with labels.  
-- (+) Extra: server-side templating (EJS/Pug) for repeated parts.
-
-## LAB 3 – SCSS & Responsive
-- SCSS 7–1, BEM.
-- Mixins & functions (grid, container, rem(), color helpers).
-- 3 breakpoints: 360–390 / 768 / ≥1280, responsive images.
-
-## LAB 4 – JS + API (json-server)
-- axios-based API client, list + filters + search + sort.
-- Pagination (buttons or infinite scroll).
-- Form with validation; localStorage cache.
-- (+) Optional: hash-router; debounce search; optimistic UI for likes.
-
----
-
-## Academic honesty / AI usage
-- Keep a weekly **DEVLOG.md** and **Prompts.md** if AI was used.
-- Unique prefixes in class/selectors encouraged to reduce plagiarism.
+- `src/templates`: EJS header, footer, recipe card.
+- `src/data`: sample content used to build the HTML.
+- `public/images`: three WebP widths per image (320, 640, 960).
+- `src/styles`: SCSS starter for Lab 3.
+- `src/js`: ES modules for Lab 4.
+- `api`: starter json-server files, to be adapted to recipes in Lab 4.

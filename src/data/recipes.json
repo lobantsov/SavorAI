@@ -1,0 +1,123 @@
+[
+  {
+    "id": "1",
+    "name": "Mediterranean Quinoa Salmon Bowl",
+    "image": "recipe-1",
+    "minutes": 25,
+    "calories": 480,
+    "category": "Mediterranean",
+    "description": "Salmon, quinoa, avocado, and crisp vegetables with a fresh lemon finish.",
+    "ingredients": [
+      "2 salmon fillets",
+      "1 cup cooked quinoa",
+      "1 cucumber",
+      "1 avocado",
+      "1 lemon"
+    ],
+    "steps": [
+      "Cook the quinoa according to the package instructions.",
+      "Cook the salmon to a safe internal temperature of 63\u00b0C.",
+      "Slice the vegetables and assemble with quinoa, salmon, and lemon."
+    ]
+  },
+  {
+    "id": "2",
+    "name": "Creamy Tuscan Garlic Butter Shrimp Pasta",
+    "image": "recipe-2",
+    "minutes": 30,
+    "calories": 610,
+    "category": "Italian",
+    "description": "Creamy garlic shrimp and pasta for a quick Italian-inspired dinner.",
+    "ingredients": [
+      "200 g pasta",
+      "200 g peeled shrimp",
+      "2 garlic cloves",
+      "100 ml cream"
+    ],
+    "steps": [
+      "Boil the pasta according to the package instructions.",
+      "Cook the shrimp and garlic in a pan until shrimp are opaque.",
+      "Stir in cream, add the drained pasta, and serve."
+    ]
+  },
+  {
+    "id": "3",
+    "name": "Fragrant Thai Green Chicken Curry",
+    "image": "recipe-3",
+    "minutes": 35,
+    "calories": 520,
+    "category": "Asian",
+    "description": "Chicken and rice with a fragrant coconut and green curry sauce.",
+    "ingredients": [
+      "250 g chicken breast",
+      "2 tablespoons green curry paste",
+      "200 ml coconut milk",
+      "1 cup cooked rice"
+    ],
+    "steps": [
+      "Cook the chicken pieces thoroughly in a pan.",
+      "Add curry paste and coconut milk and simmer until the chicken reaches 74\u00b0C.",
+      "Serve with cooked rice."
+    ]
+  },
+  {
+    "id": "4",
+    "name": "Cast-Iron Rosemary Butter Steak",
+    "image": "recipe-4",
+    "minutes": 40,
+    "calories": 650,
+    "category": "High protein",
+    "description": "Pan-seared steak with rosemary butter and roasted potatoes.",
+    "ingredients": [
+      "300 g steak",
+      "2 rosemary sprigs",
+      "1 tablespoon butter",
+      "200 g potatoes"
+    ],
+    "steps": [
+      "Roast the potatoes until tender.",
+      "Sear the steak and finish with butter and rosemary; cook to your preferred safe doneness.",
+      "Rest the meat before slicing and serve with potatoes."
+    ]
+  },
+  {
+    "id": "5",
+    "name": "Ahi Tuna Poke Bowl with Sesame Rice",
+    "image": "recipe-5",
+    "minutes": 20,
+    "calories": 460,
+    "category": "Asian",
+    "description": "Tuna, avocado, and rice with a savory soy dressing.",
+    "ingredients": [
+      "200 g sushi-grade tuna",
+      "1 cup cooked rice",
+      "1 avocado",
+      "2 tablespoons soy sauce"
+    ],
+    "steps": [
+      "Prepare the rice and let it cool.",
+      "Dice sushi-grade tuna and slice avocado, using separate clean utensils.",
+      "Assemble with rice and soy sauce. Raw fish may be unsuitable for some people; substitute cooked fish if needed."
+    ]
+  },
+  {
+    "id": "6",
+    "name": "Moroccan Chickpea and Roasted Vegetable Bowl",
+    "image": "recipe-6",
+    "minutes": 30,
+    "calories": 390,
+    "category": "Vegetarian",
+    "description": "Warming cumin chickpeas with colorful roasted vegetables.",
+    "ingredients": [
+      "1 can chickpeas, drained",
+      "1 zucchini",
+      "1 red pepper",
+      "1 teaspoon cumin"
+    ],
+    "steps": [
+      "Chop zucchini and pepper, toss with oil, and roast until tender.",
+      "Warm the chickpeas with cumin.",
+      "Combine with the vegetables and serve."
+    ]
+  }
+]

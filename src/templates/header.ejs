@@ -1,0 +1,11 @@
+<a class="skip-link" href="#main" data-i18n="navigation.skip">Skip to main content</a>
+<header class="site-header">
+  <a class="site-header__brand" href="./index.html" aria-label="SavorAI home">SavorAI</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul class="site-nav__list">
+      <% for (const [file, label, key] of [['index','Home','home'],['recipes','Explore Recipes','recipes'],['collections','Saved Collections','collections'],['pantry','AI Pantry Studio','pantry']]) { %>
+      <li class="site-nav__item"><a class="site-nav__link" href="./<%= file %>.html" <% if (page === file) { %>aria-current="page"<% } %> data-i18n="navigation.<%= key %>"><%= label %></a></li>
+      <% } %>
+    </ul>
+  </nav>
+</header>

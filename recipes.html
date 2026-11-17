@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Explore AI-Crafted Recipes with SavorAI, your recipe and pantry planning companion."><title>Explore AI-Crafted Recipes | SavorAI</title></head>
+<body class="page page--recipes">
+<%- include('./src/templates/header.ejs', { page: 'recipes' }) %>
+<main class="page__main" id="main" tabindex="-1">
+
+<header class="page-heading"><h1 data-i18n="recipes.title">Explore AI-Crafted Recipes &amp; Culinary Collections</h1><p>Find inspiration for your next meal.</p></header>
+<form class="catalog-controls" action="./recipes.html" method="get" role="search"><label for="recipe-search">Search recipes or ingredients</label><input id="recipe-search" type="search" name="q" maxlength="120" placeholder="Try salmon or Mediterranean"><fieldset><legend>Dietary preferences</legend><label><input type="checkbox" name="diet" value="vegetarian"> Vegetarian</label><label><input type="checkbox" name="diet" value="gluten-free"> Gluten-free</label><label><input type="checkbox" name="diet" value="high-protein"> High protein</label></fieldset><label for="cuisine">Cuisine</label><select id="cuisine" name="cuisine"><option value="">All cuisines</option><option>Mediterranean</option><option>Italian</option><option>Asian</option></select><label for="sort">Sort recipes</label><select id="sort" name="sort"><option value="popular">Popular first</option><option value="time">Cooking time</option><option value="name">Name</option></select><button type="submit">Apply filters</button><a href="./recipes.html">Reset filters</a></form>
+<section class="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title">Recipe Collection</h2><p>Discover six recipes for your next meal.</p><div class="recipe-grid">
+<% for (const recipe of recipes) { %>
+<%- include('./src/templates/card.ejs', { recipe }) %>
+<% } %>
+</div></section>
+<aside class="pantry-callout"><h2>Looking for something completely bespoke?</h2><a href="./pantry.html">Open Pantry Studio</a></aside>
+</main>
+<%- include('./src/templates/footer.ejs') %>
+</body></html>
