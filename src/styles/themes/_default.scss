@@ -1,0 +1,8 @@
+@use "../abstracts" as design;
+
+:root {
+  color-scheme: light;
+  @each $name, $value in design.$colors {
+    --color-#{$name}: #{$value};
+  }
+}

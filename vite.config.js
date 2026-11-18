@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 const recipes = JSON.parse(readFileSync(new URL('./src/data/recipes.json', import.meta.url), 'utf8'));
 export default defineConfig({
   base: './',
+  css: { preprocessorOptions: { scss: { api: 'modern' } } },
   plugins: [{
     name: 'savorai-ejs',
     transformIndexHtml: {

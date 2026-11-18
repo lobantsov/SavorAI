@@ -1,21 +1,40 @@
-// _mixins.scss
-@mixin container($max: 1200px) {
-  width: 100%;
-  max-width: $max;
-  margin-inline: auto;
-  padding-inline: 16px;
+@use "variables" as tokens;
+@use "functions" as fn;
+
+@mixin respond($breakpoint) {
+  $width: fn.token(tokens.$breakpoints, $breakpoint);
+  @media (min-width: fn.rem($width)) { @content; }
 }
 
-@mixin flex-center($gap: 8px) {
+@mixin container($max-width: tokens.$container-max-width) {
+  width: 100%;
+  max-width: fn.rem($max-width);
+  margin-inline: auto;
+  padding-inline: fn.rem(tokens.$container-padding-mobile);
+  @include respond(desktop) {
+    padding-inline: fn.rem(tokens.$container-padding-desktop);
+  }
+}
+
+@mixin flex($direction: row, $align: center, $justify: flex-start, $gap: fn.space(4), $wrap: nowrap) {
   display: flex;
-  align-items: center;
+  flex-direction: $direction;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+  flex-wrap: $wrap;
+}
+
+// Basic layout helper; container/row/column grid will be added in stage 5.
+@mixin grid($columns: 1, $gap: fn.rem(tokens.$grid-gutter)) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
   gap: $gap;
 }
 
-@mixin respond($breakpoint) {
-  @if $breakpoint == md {
-    @media (min-width: 768px) { @content; }
-  } @else if $breakpoint == lg {
-    @media (min-width: 1280px) { @content; }
-  }
+@mixin typography($size: tokens.$font-size-base, $weight: 400, $line-height: tokens.$line-height-body, $family: tokens.$font-family-body) {
+  font-family: $family;
+  font-size: fn.rem($size);
+  font-weight: $weight;
+  line-height: $line-height;
 }

@@ -1,6 +1,37 @@
-// _typography.scss
-@use "../abstracts/functions" as *;
+@use "../abstracts" as design;
 
-h1 { font-size: rem(32); }
-h2 { font-size: rem(24); }
-p  { font-size: rem(16); line-height: 1.6; }
+body {
+  @include design.typography();
+  background-color: var(--color-background);
+  color: var(--color-text);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: design.$font-family-heading;
+  font-weight: design.token(design.$font-weights, bold);
+  line-height: design.$line-height-heading;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(#{design.rem(32)}, 1.5rem + 2vw, #{design.rem(48)}); }
+h2 { font-size: clamp(#{design.rem(24)}, 1.25rem + 1vw, #{design.rem(32)}); }
+h3 { font-size: design.rem(20); }
+h4 { font-size: design.rem(18); }
+h5, h6 { font-size: design.rem(16); }
+small { font-size: design.rem(14); }
+
+a {
+  color: var(--color-primary-strong);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--color-text);
+  background-color: var(--color-secondary-soft);
+}

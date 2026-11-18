@@ -1,10 +1,8 @@
-// Main SCSS entry
-@use "abstracts/variables";
-@use "abstracts/functions";
-@use "abstracts/mixins";
-@use "base/reset";
-@use "base/typography";
-@use "layout/grid";
-@use "layout/header";
-@use "layout/footer";
-@use "pages/home";
+// Single stylesheet entry point. Each folder exposes its modules via _index.scss.
+@use "abstracts";
+@use "vendors";
+@use "themes";
+@use "base";
+@use "layout";
+@use "components";
+@use "pages";

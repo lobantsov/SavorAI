@@ -1,6 +1,6 @@
-# SavorAI — Lab 2
+# SavorAI — Web Labs
 
-Semantic, unstyled HTML for a recipe finder, based on the supplied SavorAI design.
+Semantic HTML and incremental SCSS development for a recipe finder, based on the supplied SavorAI design.
 
 ## Run
 
@@ -25,7 +25,7 @@ and Recipe microdata. EJS partials share header, footer, and recipe cards.
 Photos were extracted from the supplied SVG; no remote images are required.
 
 EJS executes in Vite during development and build. Published pages are static HTML.
-Styles deliberately remain disconnected until Lab 3; existing SCSS is starter material.
+Lab 3 stage 1 connects a shared SCSS entry to all four pages and adds design tokens, reset, and typography.
 Lab 4 will add API data, interactive filtering, pagination, saved state, and routing.
 Current filters submit native GET forms; they do not filter the sample catalog yet.
 Pantry image recognition and real AI services are outside the current prototype.
@@ -42,6 +42,40 @@ GitHub Pages hosts static files; json-server will require separate hosting for L
 - `src/templates`: EJS header, footer, recipe card.
 - `src/data`: sample content used to build the HTML.
 - `public/images`: three WebP widths per image (320, 640, 960).
-- `src/styles`: SCSS starter for Lab 3.
+- `src/styles`: SCSS 7-1 architecture for Lab 3 (see below).
 - `src/js`: ES modules for Lab 4.
 - `api`: starter json-server files, to be adapted to recipes in Lab 4.
+
+
+## Lab 3 — Stage 1: style foundation
+
+All four HTML entries link to `src/styles/main.scss`. Vite compiles Sass during
+development and emits a shared CSS asset for production; JavaScript is not needed
+to load the stylesheet. The Lab 2 state is preserved in Git history.
+
+The 7-1 structure is:
+
+- `abstracts`: color, spacing, type, radius, shadow, and breakpoint tokens; functions and mixins.
+- `vendors`: reserved for third-party styles.
+- `themes`: light palette exposed as CSS custom properties.
+- `base`: reset, body typography, fluid headings, links, and visible keyboard focus.
+- `layout`: reserved for the shared header, footer, and grid.
+- `components`: reserved for buttons, fields, and cards.
+- `pages`: reserved for page-specific compositions.
+- `main.scss`: the single entry that loads the seven folders through their `_index.scss` modules.
+
+The palette comes from the supplied SVG (coral `#e76f51`, teal `#006a60`,
+background `#f9f9ff`, dark text `#111c2d`). Strong coral is used for readable links.
+Typography currently uses a system font stack with no remote font dependency.
+The spacing scale is 4/8/12/16/24/32/40/48/64/96px.
+
+Base styles support narrow screens; named media-query tokens are `mobile` (390px),
+`tablet` (768px), and `desktop` (1280px). Page layouts will be implemented later.
+
+Functions: `rem(24)` or `rem(24px)`, `palette(primary)`, `space(4)`, and
+`color-mix($first, $second, $weight)`. Invalid token names fail compilation.
+Mixins: `container`, `flex`, `grid`, `typography`, and `respond`.
+SCSS modules use `@use` and `@forward`; legacy Sass `@import` is not used.
+
+This stage does not yet implement the final header, cards, page compositions,
+responsive grid, animation, utilities, or print styles. Those belong to stages 2–6.
