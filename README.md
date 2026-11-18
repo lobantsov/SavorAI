@@ -99,3 +99,25 @@ Invalid form styling uses `:user-invalid` to avoid showing errors before interac
 Buttons use the stronger coral token for readable white text. Native checkboxes,
 form validation, details behavior and accessibility semantics are preserved.
 The skip link appears when focused; hover effects do not hide any content.
+
+
+## Lab 3 — Stage 3: home page
+
+The home page now composes the shared components into the supplied SavorAI design:
+a centered ingredient-search hero, a featured recipe, three popular recipes,
+three kitchen steps, flavor-profile links, and a pantry callout. Home-specific BEM
+styles live in `src/styles/pages/_home.scss`, loaded through `pages/_index.scss`.
+
+The featured card reuses the existing EJS card with `variant: 'featured'`. It puts
+the recipe text beside its photo from the tablet breakpoint; the photo stacks
+above the text on phones. Its image loads eagerly with high fetch priority;
+other recipe cards retain lazy loading. Other pages keep the default card layout.
+
+The search uses a native GET form and keeps the ingredient query in the URL;
+dynamic filtering remains part of Lab 4. Flavor-profile links point to actual
+recipe IDs in the catalog. Hero figures are derived from the local recipe data.
+The home layout supports 360/390, 768, and 1280px viewports; the final responsive
+review across the whole site remains stage 5.
+
+EJS templates are stored in `src/templates/partials`. Page include paths have been
+updated to match that directory, preserving the current repository structure.

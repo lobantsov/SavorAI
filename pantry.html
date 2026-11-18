@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="./src/styles/main.scss">
 </head>
 <body class="page page--pantry">
-<%- include('./src/templates/header.ejs', { page: 'pantry' }) %>
+<%- include('./src/templates/partials/header.ejs', { page: 'pantry' }) %>
 <main class="page__main" id="main" tabindex="-1">
 
 <header class="page-heading"><h1 data-i18n="pantry.title">AI Pantry Studio &amp; Vision Scanner</h1><p>Describe your ingredients and plan your next meal.</p></header>
@@ -15,9 +15,9 @@
 <aside class="expiry-radar" aria-labelledby="expiry-title"><h2 id="expiry-title">Expiry Radar</h2><p>Example pantry inventory. Check package labels before use.</p><ul><li>Fresh salmon: use within 2 days</li><li>Baby spinach: use within 3 days</li><li>Avocados: ripe and ready</li></ul></aside>
 <section class="pantry-recipes" aria-labelledby="pantry-recipes-title"><h2 id="pantry-recipes-title">Recipe Inspiration for Your Pantry</h2><div class="recipe-grid">
 <% for (const recipe of recipes.slice(0,2)) { %>
-<%- include('./src/templates/card.ejs', { recipe }) %>
+<%- include('./src/templates/partials/card.ejs', { recipe }) %>
 <% } %>
 </div></section>
 </main>
-<%- include('./src/templates/footer.ejs') %>
+<%- include('./src/templates/partials/footer.ejs') %>
 </body></html>

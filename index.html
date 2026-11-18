@@ -1,27 +1,86 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Your ingredients, chef-quality meals with SavorAI, your recipe and pantry planning companion."><title>Your ingredients, chef-quality meals | SavorAI</title>
-<link rel="stylesheet" href="./src/styles/main.scss">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover recipes for the ingredients you already have. Explore fresh meal ideas and plan your next dinner with SavorAI.">
+  <title>Your ingredients, chef-quality meals | SavorAI</title>
+  <link rel="stylesheet" href="./src/styles/main.scss">
 </head>
 <body class="page page--index">
-<%- include('./src/templates/header.ejs', { page: 'index' }) %>
-<main class="page__main" id="main" tabindex="-1">
+<%- include('./src/templates/partials/header.ejs', { page: 'index' }) %>
+<main class="page__main home" id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero__eyebrow" data-i18n="home.eyebrow">A little inspiration. A lot of flavor.</p>
+    <h1 class="hero__title" id="hero-title" data-i18n="home.title">Turn Your Fridge Ingredients into <span class="hero__accent">Chef-Quality Meals</span></h1>
+    <p class="hero__description" data-i18n="home.description">Your next great meal is already in your kitchen. Explore fresh ideas, discover new flavors, and make more of what you have.</p>
 
-<section class="hero" aria-labelledby="hero-title"><p>AI-powered recipe discovery</p><h1 id="hero-title" data-i18n="home.title">Turn Your Fridge Ingredients into Chef-Quality Meals</h1><p>Find recipes that fit your pantry, dietary preferences, and cooking time.</p>
-<form class="recipe-search form" action="./recipes.html" method="get" role="search"><label for="home-search" class="form__label">What ingredients do you have?</label><input id="home-search" name="q" type="search" placeholder="Salmon, rice, spinach" maxlength="120" class="form__control"><button type="submit" data-i18n="search.submit" class="button form__submit">Explore recipes</button></form>
-<a class="button button--outline" href="./pantry.html">Open AI Pantry Studio</a></section>
-<section class="featured" aria-labelledby="featured-title"><h2 id="featured-title">Chef's Daily AI Selection</h2><div class="recipe-grid">
-<% for (const recipe of recipes.slice(0,1)) { %>
-<%- include('./src/templates/card.ejs', { recipe }) %>
-<% } %>
-</div></section>
-<section class="popular" aria-labelledby="popular-title"><h2 id="popular-title" data-i18n="home.popular">Popular Dishes Generated This Week</h2><div class="recipe-grid">
-<% for (const recipe of recipes.slice(1,4)) { %>
-<%- include('./src/templates/card.ejs', { recipe }) %>
-<% } %>
-</div><a class="button button--outline" href="./recipes.html">Explore all recipes</a></section>
-<section class="how-it-works" aria-labelledby="steps-title"><h2 id="steps-title">How SavorAI Transforms Your Kitchen</h2><ol><li><h3>Log your ingredients</h3><p>Tell us what is in your fridge and pantry.</p></li><li><h3>Set dietary preferences</h3><p>Choose the flavors and requirements that suit you.</p></li><li><h3>Cook with a guide</h3><p>Follow simple steps and enjoy your meal.</p></li></ol></section>
-<aside class="pantry-callout" aria-labelledby="callout-title"><h2 id="callout-title">Ready to turn leftovers into dinner?</h2><a class="button button--outline" href="./pantry.html">Plan a pantry meal</a></aside>
+    <form class="recipe-search form" action="./recipes.html" method="get" role="search" aria-label="Find recipes by ingredients">
+      <label class="form__label recipe-search__label" for="home-search" data-i18n="home.searchLabel">What's in your fridge?</label>
+      <div class="recipe-search__field">
+        <svg class="recipe-search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input class="form__control recipe-search__input" id="home-search" name="q" type="search" placeholder="Try salmon, spinach, or leftover rice" maxlength="120">
+      </div>
+      <button class="button form__submit recipe-search__submit" type="submit" data-i18n="search.submit">Explore recipes <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="hero__pantry-link">Need a little help getting started? <a href="./pantry.html">Open AI Pantry Studio <span aria-hidden="true">↗</span></a></p>
+
+    <dl class="hero__highlights">
+      <div class="hero__highlight"><dt>Recipes to explore</dt><dd><%= recipes.length %> fresh ideas</dd></div>
+      <div class="hero__highlight"><dt>Quickest recipe</dt><dd><%= Math.min(...recipes.map(recipe => recipe.minutes)) %> minutes</dd></div>
+      <div class="hero__highlight"><dt>A pantry-first approach</dt><dd>More flavor, less waste</dd></div>
+    </dl>
+  </section>
+
+  <section class="featured" aria-labelledby="featured-title">
+    <h2 class="featured__heading" id="featured-title" data-i18n="home.featured">Chef's Daily AI Selection</h2>
+    <%- include('./src/templates/partials/card.ejs', { recipe: recipes[0], variant: 'featured' }) %>
+  </section>
+
+  <section class="popular" aria-labelledby="popular-title">
+    <header class="popular__header">
+      <div class="popular__intro"><p class="popular__eyebrow">Fresh inspiration</p><h2 class="popular__title" id="popular-title" data-i18n="home.popular">Popular Dishes Generated This Week</h2></div>
+      <a class="button button--outline popular__browse" href="./recipes.html">Explore all recipes <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="recipe-grid popular__grid">
+      <% for (const recipe of recipes.slice(1,4)) { %>
+      <%- include('./src/templates/partials/card.ejs', { recipe }) %>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="how-it-works" aria-labelledby="steps-title">
+    <header class="how-it-works__header"><p class="how-it-works__eyebrow">Simple ingredients. Delicious possibilities.</p><h2 class="how-it-works__title" id="steps-title" data-i18n="home.steps">How SavorAI Transforms Your Kitchen</h2><p class="how-it-works__description">From what you have to what you'll love, in three simple steps.</p></header>
+    <ol class="how-it-works__steps" role="list">
+      <li class="how-it-works__step">
+        <span class="how-it-works__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M5 10h14M9 6v2M9 13v4"/></svg></span>
+        <h3 class="how-it-works__step-title">Log your ingredients</h3><p class="how-it-works__step-description">Start with what's already in your fridge and pantry. Good food begins with what you have.</p>
+      </li>
+      <li class="how-it-works__step">
+        <span class="how-it-works__icon how-it-works__icon--teal" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M5 17h14M8 4v6M16 14v6"/><circle cx="8" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="17" r="2" fill="currentColor"/></svg></span>
+        <h3 class="how-it-works__step-title">Set dietary preferences</h3><p class="how-it-works__step-description">Find inspiration around the flavors, dietary needs, and cooking time that work for you.</p>
+      </li>
+      <li class="how-it-works__step">
+        <span class="how-it-works__icon how-it-works__icon--gold" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16l-1.5 10h-13zM2 9h20M9 6V3M15 6V3M7 22h10"/></svg></span>
+        <h3 class="how-it-works__step-title">Cook with a guide</h3><p class="how-it-works__step-description">Follow clear recipe steps, bring your meal together, and enjoy a little kitchen confidence.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="flavor-profiles" aria-labelledby="flavors-title">
+    <header class="flavor-profiles__header"><p class="flavor-profiles__eyebrow">Explore &amp; discover</p><h2 class="flavor-profiles__title" id="flavors-title">Explore Flavor Profiles</h2></header>
+    <ul class="flavor-profiles__list">
+      <% for (const [name, id, initial] of [['Italian','2','It'],['Asian-inspired','3','As'],['Mediterranean','1','Me'],['Vegetarian','6','Ve'],['High protein','4','Pr'],['Quick meals','5','20']]) { %>
+      <li><a class="flavor-profiles__link" href="./recipes.html#recipe-<%= id %>"><span class="flavor-profiles__symbol" aria-hidden="true"><%= initial %></span><span><%= name %></span></a></li>
+      <% } %>
+    </ul>
+  </section>
+
+  <aside class="pantry-callout home-callout" aria-labelledby="callout-title">
+    <div class="home-callout__content"><p class="home-callout__eyebrow">Your pantry, reimagined</p><h2 class="home-callout__title" id="callout-title" data-i18n="home.callout">Ready to turn leftovers into gourmet dinner?</h2><p class="home-callout__description">Open your pantry, find a little inspiration, and make something delicious from what you already have.</p></div>
+    <a class="button home-callout__button" href="./pantry.html">Plan a pantry meal <span aria-hidden="true">↗</span></a>
+  </aside>
 </main>
-<%- include('./src/templates/footer.ejs') %>
-</body></html>
+<%- include('./src/templates/partials/footer.ejs') %>
+</body>
+</html>

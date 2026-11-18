@@ -4,17 +4,17 @@
 <link rel="stylesheet" href="./src/styles/main.scss">
 </head>
 <body class="page page--recipes">
-<%- include('./src/templates/header.ejs', { page: 'recipes' }) %>
+<%- include('./src/templates/partials/header.ejs', { page: 'recipes' }) %>
 <main class="page__main" id="main" tabindex="-1">
 
 <header class="page-heading"><h1 data-i18n="recipes.title">Explore AI-Crafted Recipes &amp; Culinary Collections</h1><p>Find inspiration for your next meal.</p></header>
 <form class="catalog-controls form" action="./recipes.html" method="get" role="search"><label for="recipe-search" class="form__label">Search recipes or ingredients</label><input id="recipe-search" type="search" name="q" maxlength="120" placeholder="Try salmon or Mediterranean" class="form__control"><fieldset class="form__group"><legend class="form__legend">Dietary preferences</legend><label class="form__choice"><input type="checkbox" name="diet" value="vegetarian" class="form__checkbox"> Vegetarian</label><label class="form__choice"><input type="checkbox" name="diet" value="gluten-free" class="form__checkbox"> Gluten-free</label><label class="form__choice"><input type="checkbox" name="diet" value="high-protein" class="form__checkbox"> High protein</label></fieldset><label for="cuisine" class="form__label">Cuisine</label><select id="cuisine" name="cuisine" class="form__control"><option value="">All cuisines</option><option>Mediterranean</option><option>Italian</option><option>Asian</option></select><label for="sort" class="form__label">Sort recipes</label><select id="sort" name="sort" class="form__control"><option value="popular">Popular first</option><option value="time">Cooking time</option><option value="name">Name</option></select><button type="submit" class="button form__submit">Apply filters</button><a class="form__reset" href="./recipes.html">Reset filters</a></form>
 <section class="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title">Recipe Collection</h2><p>Discover six recipes for your next meal.</p><div class="recipe-grid">
 <% for (const recipe of recipes) { %>
-<%- include('./src/templates/card.ejs', { recipe }) %>
+<%- include('./src/templates/partials/card.ejs', { recipe }) %>
 <% } %>
 </div></section>
 <aside class="pantry-callout"><h2>Looking for something completely bespoke?</h2><a class="button button--outline" href="./pantry.html">Open Pantry Studio</a></aside>
 </main>
-<%- include('./src/templates/footer.ejs') %>
+<%- include('./src/templates/partials/footer.ejs') %>
 </body></html>

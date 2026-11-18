@@ -1,1 +1,196 @@
-// SavorAI home page styles will be added in stage 3.
+@use "../abstracts" as d;
+
+.home {
+  gap: d.space(7);
+  padding-top: 0;
+  align-content: start;
+
+  @include d.respond(tablet) { gap: d.space(8); }
+}
+
+.hero {
+  @include d.flex($direction: column, $gap: d.space(4));
+  padding-block: d.space(8) d.space(6);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 24%, #{d.color-mix(d.palette(primary), d.palette(background), 10%)}, transparent 65%);
+
+  &__eyebrow {
+    padding: d.space(1) d.space(3);
+    border-radius: d.token(d.$radii, pill);
+    background-color: d.color-mix(d.palette(secondary), d.palette(surface), 8%);
+    color: var(--color-secondary);
+    font-size: d.rem(12);
+    font-weight: 600;
+  }
+
+  &__title { max-width: 32ch; font-size: clamp(#{d.rem(32)}, 2rem + 1.5vw, #{d.rem(52)}); line-height: 1.12; letter-spacing: -0.04em; }
+  &__accent { display: block; color: var(--color-primary-strong); }
+  &__description { max-width: 57ch; color: var(--color-text-muted); }
+  &__pantry-link { color: var(--color-text-muted); font-size: d.rem(13); }
+  &__pantry-link a { display: inline-block; padding-block: d.space(2); font-weight: 600; }
+
+  &__highlights {
+    @include d.flex($direction: column, $gap: d.space(4));
+    width: 100%;
+    margin-top: d.space(2);
+  }
+
+  &__highlight { display: flex; flex-direction: column-reverse; gap: d.space(1); }
+  &__highlight dt { color: var(--color-text-muted); font-size: d.rem(12); }
+  &__highlight dd { color: var(--color-secondary); font-size: d.rem(16); font-weight: 700; }
+
+  @include d.respond(tablet) {
+    padding-block: d.space(9) d.space(7);
+    &__highlights { flex-direction: row; justify-content: center; align-items: stretch; gap: d.space(6); }
+    &__highlight + &__highlight { padding-inline-start: d.space(6); border-inline-start: 1px solid var(--color-border); }
+  }
+}
+
+.recipe-search {
+  width: 100%;
+  max-width: d.rem(680);
+  text-align: start;
+
+  &__field { position: relative; min-width: 0; }
+  &__icon { position: absolute; inset-inline-start: d.space(4); inset-block-start: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
+  &__input { padding-inline-start: d.space(7); padding-block: d.space(4); border-radius: d.token(d.$radii, pill); }
+  &__submit { width: 100%; justify-self: stretch; }
+
+  @include d.respond(tablet) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    &__label { grid-column: 1 / -1; }
+    &__submit { align-self: stretch; }
+  }
+}
+
+.featured {
+  position: relative;
+
+  &__heading {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    max-width: calc(100% - #{d.space(6)});
+    margin-inline-start: d.space(4);
+    margin-bottom: calc(-1 * #{d.space(3)});
+    padding: d.space(1) d.space(3);
+    border-radius: d.token(d.$radii, pill);
+    background-color: var(--color-warning);
+    color: var(--color-text);
+    font-size: d.rem(12);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+}
+
+.recipe-card--featured {
+  .recipe-card__body { padding: d.space(5); gap: d.space(4); }
+  .recipe-card__title { font-size: clamp(#{d.rem(24)}, 1.25rem + 1vw, #{d.rem(32)}); letter-spacing: -0.025em; }
+  .recipe-card__description { max-width: 48ch; }
+  .recipe-card__category { margin-top: d.space(2); }
+
+  @include d.respond(tablet) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    .recipe-card__body { grid-column: 1; grid-row: 1; padding: d.space(6); }
+    .recipe-card__picture { grid-column: 2; grid-row: 1; border-start-start-radius: 0; border-start-end-radius: inherit; border-end-end-radius: inherit; }
+    .recipe-card__image { height: 100%; min-height: d.rem(360); aspect-ratio: auto; }
+    .recipe-card__summary { width: fit-content; min-width: d.rem(200); }
+  }
+}
+
+.popular {
+  @include d.grid($gap: d.space(5));
+
+  &__header { @include d.flex($direction: column, $align: flex-start, $gap: d.space(4)); }
+  &__intro { @include d.grid($gap: d.space(2)); }
+  &__eyebrow { color: var(--color-primary-strong); font-size: d.rem(12); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  &__title { font-size: clamp(#{d.rem(24)}, 1.25rem + 0.5vw, #{d.rem(30)}); }
+  &__grid { align-items: stretch; }
+
+  @include d.respond(tablet) {
+    &__header { flex-direction: row; align-items: center; justify-content: space-between; }
+    &__browse { flex-shrink: 0; }
+    &__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+}
+
+.how-it-works {
+  @include d.grid($gap: d.space(6));
+  padding: d.space(6) d.space(4);
+  border-radius: d.token(d.$radii, large);
+  background-color: var(--color-surface-muted);
+  text-align: center;
+
+  &__header { @include d.grid($gap: d.space(3)); justify-items: center; }
+  &__eyebrow { color: var(--color-secondary); font-size: d.rem(12); font-weight: 600; }
+  &__title { max-width: 30ch; font-size: clamp(#{d.rem(24)}, 1.25rem + 1vw, #{d.rem(32)}); }
+  &__description { color: var(--color-text-muted); font-size: d.rem(14); }
+  &__steps { @include d.grid($gap: d.space(4)); margin: 0; padding: 0; list-style: none; counter-reset: kitchen-step; }
+  &__step {
+    @include d.flex($direction: column, $gap: d.space(4));
+    position: relative;
+    padding: d.space(5);
+    border: 1px solid var(--color-surface-container);
+    border-radius: d.token(d.$radii, medium);
+    background-color: var(--color-surface);
+    counter-increment: kitchen-step;
+    &::before { position: absolute; inset-inline-end: d.space(3); inset-block-start: d.space(3); content: "0" counter(kitchen-step); color: var(--color-text-muted); font-size: d.rem(12); }
+  }
+  &__icon { @include d.flex($justify: center); width: d.rem(48); height: d.rem(48); border-radius: d.token(d.$radii, medium); background-color: d.color-mix(d.palette(primary), d.palette(surface), 12%); color: var(--color-primary-strong); }
+  &__icon--teal { background-color: d.color-mix(d.palette(secondary), d.palette(surface), 8%); color: var(--color-secondary); }
+  &__icon--gold { background-color: var(--color-warning); color: var(--color-text); }
+  &__step-title { font-size: d.rem(16); }
+  &__step-description { color: var(--color-text-muted); font-size: d.rem(14); }
+
+  @include d.respond(tablet) {
+    padding: d.space(7) d.space(6);
+    &__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+}
+
+.flavor-profiles {
+  @include d.grid($gap: d.space(5));
+  &__header { @include d.grid($gap: d.space(2)); }
+  &__eyebrow { color: var(--color-secondary); font-size: d.rem(12); font-weight: 600; }
+  &__title { font-size: d.rem(24); }
+  &__list { @include d.grid(2, d.space(3)); margin: 0; padding: 0; list-style: none; }
+  &__list li { min-width: 0; }
+  &__link {
+    @include d.flex($direction: column, $justify: center, $gap: d.space(2));
+    height: 100%;
+    padding: d.space(4) d.space(2);
+    border: 1px solid var(--color-surface-container);
+    border-radius: d.token(d.$radii, medium);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: d.rem(13);
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    &:hover { border-color: var(--color-secondary); background-color: var(--color-surface-muted); }
+  }
+  &__symbol { @include d.flex($justify: center); width: d.rem(36); height: d.rem(36); border-radius: 50%; background-color: var(--color-surface-muted); color: var(--color-secondary); font-size: d.rem(12); font-weight: 700; }
+  @include d.respond(tablet) { &__list { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+}
+
+.home-callout {
+  @include d.flex($direction: column, $align: flex-start, $gap: d.space(5));
+  padding: d.space(6) d.space(5);
+  border-radius: d.token(d.$radii, large);
+  background: linear-gradient(110deg, #{d.palette(primary-strong)}, #{d.color-mix(d.palette(warning), d.palette(text), 35%)});
+  color: var(--color-surface);
+  &__content { @include d.grid($gap: d.space(3)); max-width: 55ch; }
+  &__eyebrow { font-size: d.rem(12); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  &__title { max-width: 26ch; font-size: clamp(#{d.rem(24)}, 1.25rem + 1vw, #{d.rem(32)}); }
+  &__description { font-size: d.rem(14); }
+  &__button {
+    flex-shrink: 0;
+    background-color: var(--color-surface);
+    color: var(--color-primary-strong);
+    &:hover, &:active { background-color: var(--color-warning); color: var(--color-text); }
+    &:focus-visible { outline-color: var(--color-surface); }
+  }
+  @include d.respond(tablet) { flex-direction: row; align-items: center; justify-content: space-between; padding: d.space(7); }
+}

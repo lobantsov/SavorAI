@@ -4,18 +4,18 @@
 <link rel="stylesheet" href="./src/styles/main.scss">
 </head>
 <body class="page page--collections">
-<%- include('./src/templates/header.ejs', { page: 'collections' }) %>
+<%- include('./src/templates/partials/header.ejs', { page: 'collections' }) %>
 <main class="page__main" id="main" tabindex="-1">
 
 <header class="page-heading"><h1 data-i18n="collections.title">My Saved Recipes &amp; Collections</h1><p>Your personal cooking inspiration, ready for the week ahead.</p></header>
 <nav class="collection-nav" aria-label="Recipe collections"><ul><li><a href="#favorites">Favorites</a></li><li><a href="#weekly-plan">Weekly plan</a></li><li><a href="#grocery-list">Grocery list</a></li></ul></nav>
 <section id="favorites" aria-labelledby="favorites-title"><h2 id="favorites-title">Favorites</h2><p>A collection of recipes to inspire your weekly meals.</p><div class="recipe-grid">
 <% for (const recipe of recipes.slice(0,3)) { %>
-<%- include('./src/templates/card.ejs', { recipe }) %>
+<%- include('./src/templates/partials/card.ejs', { recipe }) %>
 <% } %>
 </div></section>
 <section id="weekly-plan" aria-labelledby="weekly-title"><h2 id="weekly-title">Smart Pantry &amp; Weekly Grocery Sync</h2><table class="meal-plan"><caption>Example weekday dinner plan for two people</caption><thead><tr><th scope="col">Day</th><th scope="col">Dinner</th><th scope="col">Preparation time</th></tr></thead><tbody><% for (const [i, day] of ['Monday','Tuesday','Wednesday','Thursday','Friday'].entries()) { %><tr><th scope="row"><%= day %></th><td><%= recipes[i].name %></td><td><%= recipes[i].minutes %> minutes</td></tr><% } %></tbody></table></section>
 <section id="grocery-list" aria-labelledby="grocery-title"><h2 id="grocery-title">Grocery Checklist</h2><form class="grocery-list form"><fieldset class="form__group"><legend class="form__legend">Ingredients to pick up</legend><label class="form__choice"><input type="checkbox" name="groceries" value="salmon" class="form__checkbox"> Fresh salmon</label><label class="form__choice"><input type="checkbox" name="groceries" value="quinoa" class="form__checkbox"> Quinoa</label><label class="form__choice"><input type="checkbox" name="groceries" value="spinach" class="form__checkbox"> Baby spinach</label><label class="form__choice"><input type="checkbox" name="groceries" value="lemon" class="form__checkbox"> Lemons</label></fieldset></form></section>
 </main>
-<%- include('./src/templates/footer.ejs') %>
+<%- include('./src/templates/partials/footer.ejs') %>
 </body></html>
