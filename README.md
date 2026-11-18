@@ -79,3 +79,23 @@ SCSS modules use `@use` and `@forward`; legacy Sass `@import` is not used.
 
 This stage does not yet implement the final header, cards, page compositions,
 responsive grid, animation, utilities, or print styles. Those belong to stages 2–6.
+
+
+## Lab 3 — Stage 2: shared layout and components
+
+Shared EJS partials now include a reusable inline-SVG brand, responsive header
+navigation with a visible current-page state, and the footer with grouped links.
+The page shell provides a container and spacing; page-specific compositions follow
+in stages 3 and 4. Navigation stays visible on narrow screens and needs no JavaScript.
+
+Reusable components include `.button` (primary, secondary, outline and disabled
+states), `.form` (labels, controls, fieldsets, checkboxes and file input), and
+`.recipe-card` (photo, category, recipe metadata and a native expandable guide).
+The basic shared recipe grid uses one, two and three columns; the custom gutter
+grid and final responsive pass remain part of stage 5.
+
+Interactive controls have hover, active and visible keyboard focus states.
+Invalid form styling uses `:user-invalid` to avoid showing errors before interaction.
+Buttons use the stronger coral token for readable white text. Native checkboxes,
+form validation, details behavior and accessibility semantics are preserved.
+The skip link appears when focused; hover effects do not hide any content.

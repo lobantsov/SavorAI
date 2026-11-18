@@ -1,0 +1,73 @@
+@use "../abstracts" as d;
+
+.form {
+  @include d.grid($gap: d.space(3));
+  min-width: 0;
+
+  &__group {
+    @include d.grid($gap: d.space(3));
+    min-width: 0;
+    margin: 0;
+    padding: d.space(4);
+    border: 1px solid var(--color-border);
+    border-radius: d.token(d.$radii, medium);
+    background-color: var(--color-surface);
+  }
+
+  &__legend { padding-inline: d.space(2); font-weight: 600; }
+  &__label { font-size: d.rem(14); font-weight: 600; }
+
+  &__control {
+    width: 100%;
+    min-width: 0;
+    min-height: d.rem(44);
+    padding: d.space(3) d.space(4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: d.token(d.$radii, small);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    &::placeholder { opacity: 1; color: var(--color-text-muted); }
+    &:hover:not(:disabled) { border-color: var(--color-secondary); }
+    &:focus-visible { border-color: var(--color-secondary); }
+    &:user-invalid { border-color: var(--color-danger); outline-color: var(--color-danger); }
+    &:disabled { background-color: var(--color-surface-muted); color: var(--color-text-muted); cursor: not-allowed; }
+  }
+
+  textarea#{&}__control { min-height: d.rem(128); }
+
+  &__choice {
+    @include d.flex($gap: d.space(3));
+    min-height: d.rem(44);
+    width: fit-content;
+    cursor: pointer;
+    font-size: d.rem(14);
+  }
+
+  &__checkbox {
+    flex-shrink: 0;
+    width: d.rem(20);
+    height: d.rem(20);
+    margin: 0;
+    accent-color: var(--color-secondary);
+    cursor: pointer;
+  }
+
+  &__help { color: var(--color-text-muted); font-size: d.rem(14); }
+  &__submit { justify-self: start; }
+  &__reset { justify-self: start; padding-block: d.space(2); }
+}
+
+input[type="file"].form__control {
+  padding: d.space(2);
+  &::file-selector-button {
+    margin-inline-end: d.space(2);
+    padding: d.space(2) d.space(3);
+    border: 0;
+    border-radius: d.token(d.$radii, small);
+    background-color: var(--color-surface-container);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+}

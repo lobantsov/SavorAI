@@ -1,0 +1,75 @@
+@use "../abstracts" as d;
+@use "button";
+
+.recipe-grid {
+  @include d.grid();
+  align-items: start;
+
+  @include d.respond(tablet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include d.respond(desktop) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.recipe-card {
+  @include d.flex($direction: column, $align: stretch, $gap: 0);
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: d.token(d.$radii, large);
+  background-color: var(--color-surface);
+  box-shadow: d.token(d.$shadows, card);
+
+  &__picture {
+    overflow: hidden;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    background-color: var(--color-surface-muted);
+  }
+
+  &__image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+  &__body {
+    @include d.flex($direction: column, $align: stretch, $gap: d.space(3));
+    flex: 1;
+    padding: d.space(4);
+  }
+
+  &__category {
+    align-self: flex-start;
+    max-width: 100%;
+    padding: d.space(1) d.space(2);
+    border-radius: d.token(d.$radii, pill);
+    background-color: d.color-mix(d.palette(secondary), d.palette(surface), 8%);
+    color: var(--color-secondary);
+    font-size: d.rem(12);
+    font-weight: 600;
+  }
+
+  &__title { font-size: d.rem(18); line-height: 1.35; }
+  &__description { font-size: d.rem(14); color: var(--color-text-muted); }
+
+  &__meta {
+    @include d.flex($gap: d.space(3), $wrap: wrap);
+    padding-top: d.space(3);
+    border-top: 1px solid var(--color-surface-container);
+    color: var(--color-text-muted);
+    font-size: d.rem(12);
+  }
+
+  &__details { margin-top: auto; }
+
+  &__summary {
+    @include button.appearance;
+    display: list-item;
+    width: 100%;
+    list-style-position: inside;
+  }
+
+  &__instructions {
+    @include d.grid($gap: d.space(3));
+    padding-top: d.space(4);
+    font-size: d.rem(14);
+    color: var(--color-text-muted);
+  }
+
+  &__ingredients, &__steps { margin: 0; padding-inline-start: d.space(5); }
+  &__ingredients li + li, &__steps li + li { margin-top: d.space(2); }
+}

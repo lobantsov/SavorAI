@@ -8,8 +8,8 @@
 <main class="page__main" id="main" tabindex="-1">
 
 <section class="hero" aria-labelledby="hero-title"><p>AI-powered recipe discovery</p><h1 id="hero-title" data-i18n="home.title">Turn Your Fridge Ingredients into Chef-Quality Meals</h1><p>Find recipes that fit your pantry, dietary preferences, and cooking time.</p>
-<form class="recipe-search" action="./recipes.html" method="get" role="search"><label for="home-search">What ingredients do you have?</label><input id="home-search" name="q" type="search" placeholder="Salmon, rice, spinach" maxlength="120"><button type="submit" data-i18n="search.submit">Explore recipes</button></form>
-<a href="./pantry.html">Open AI Pantry Studio</a></section>
+<form class="recipe-search form" action="./recipes.html" method="get" role="search"><label for="home-search" class="form__label">What ingredients do you have?</label><input id="home-search" name="q" type="search" placeholder="Salmon, rice, spinach" maxlength="120" class="form__control"><button type="submit" data-i18n="search.submit" class="button form__submit">Explore recipes</button></form>
+<a class="button button--outline" href="./pantry.html">Open AI Pantry Studio</a></section>
 <section class="featured" aria-labelledby="featured-title"><h2 id="featured-title">Chef's Daily AI Selection</h2><div class="recipe-grid">
 <% for (const recipe of recipes.slice(0,1)) { %>
 <%- include('./src/templates/card.ejs', { recipe }) %>
@@ -19,9 +19,9 @@
 <% for (const recipe of recipes.slice(1,4)) { %>
 <%- include('./src/templates/card.ejs', { recipe }) %>
 <% } %>
-</div><a href="./recipes.html">Explore all recipes</a></section>
+</div><a class="button button--outline" href="./recipes.html">Explore all recipes</a></section>
 <section class="how-it-works" aria-labelledby="steps-title"><h2 id="steps-title">How SavorAI Transforms Your Kitchen</h2><ol><li><h3>Log your ingredients</h3><p>Tell us what is in your fridge and pantry.</p></li><li><h3>Set dietary preferences</h3><p>Choose the flavors and requirements that suit you.</p></li><li><h3>Cook with a guide</h3><p>Follow simple steps and enjoy your meal.</p></li></ol></section>
-<aside class="pantry-callout" aria-labelledby="callout-title"><h2 id="callout-title">Ready to turn leftovers into dinner?</h2><a href="./pantry.html">Plan a pantry meal</a></aside>
+<aside class="pantry-callout" aria-labelledby="callout-title"><h2 id="callout-title">Ready to turn leftovers into dinner?</h2><a class="button button--outline" href="./pantry.html">Plan a pantry meal</a></aside>
 </main>
 <%- include('./src/templates/footer.ejs') %>
 </body></html>

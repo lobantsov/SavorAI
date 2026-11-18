@@ -1,1 +1,61 @@
-// Site header and navigation styles will be added in stage 2.
+@use "../abstracts" as d;
+
+.site-header {
+  border-bottom: 1px solid var(--color-surface-container);
+  background-color: var(--color-surface);
+
+  &__inner {
+    @include d.container();
+    @include d.flex($direction: column, $align: stretch, $gap: d.space(3));
+    padding-block: d.space(3);
+
+    @include d.respond(tablet) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: d.space(5);
+    }
+  }
+
+  &__brand { flex-shrink: 0; }
+}
+
+.site-nav {
+  min-width: 0;
+
+  &__list {
+    @include d.grid(2, d.space(1));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include d.respond(tablet) {
+      @include d.flex($gap: d.space(1), $wrap: wrap);
+    }
+  }
+
+  &__item { min-width: 0; }
+
+  &__link {
+    @include d.flex($justify: center);
+    min-height: d.rem(44);
+    height: 100%;
+    padding: d.space(2) d.space(3);
+    border-radius: d.token(d.$radii, small);
+    color: var(--color-text-muted);
+    font-size: d.rem(14);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover { background-color: var(--color-surface-muted); color: var(--color-primary-strong); }
+    &[aria-current="page"] {
+      background-color: d.color-mix(d.palette(primary), d.palette(surface), 12%);
+      color: var(--color-primary-strong);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+}

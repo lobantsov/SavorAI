@@ -1,0 +1,32 @@
+@use "../abstracts" as d;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  &__main {
+    @include d.container();
+    display: grid;
+    gap: d.space(6);
+    flex: 1;
+    padding-block: d.space(6) d.space(8);
+  }
+
+  &__main > * { min-width: 0; }
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: d.space(3);
+  inset-inline-start: d.space(3);
+  z-index: 10;
+  padding: d.space(3) d.space(4);
+  border-radius: d.token(d.$radii, small);
+  background-color: var(--color-secondary);
+  color: var(--color-surface);
+  transform: translateY(calc(-100% - #{d.space(4)}));
+
+  &:focus { transform: translateY(0); }
+}

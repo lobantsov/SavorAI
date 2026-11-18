@@ -1,0 +1,14 @@
+@use "../abstracts" as d;
+
+.brand {
+  @include d.flex($gap: d.space(2));
+  width: fit-content;
+  min-height: d.rem(44);
+  color: var(--color-text);
+  text-decoration: none;
+
+  &__mark { flex: 0 0 auto; color: var(--color-primary-strong); }
+  &__name { font-size: d.rem(20); font-weight: 700; letter-spacing: -0.04em; }
+  &__accent { color: var(--color-primary-strong); }
+  &:hover &__name { text-decoration: underline; text-underline-offset: 0.2em; }
+}
