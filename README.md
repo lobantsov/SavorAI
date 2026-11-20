@@ -121,3 +121,27 @@ review across the whole site remains stage 5.
 
 EJS templates are stored in `src/templates/partials`. Page include paths have been
 updated to match that directory, preserving the current repository structure.
+
+
+## Lab 3 — Stage 4: catalog, collections, pantry, and spacing review
+
+The catalog now has a filter panel and a recipe results grid. Collections include
+summary figures, section navigation, aligned favorites, a weekly-plan table, and
+a grocery checklist. Pantry Studio pairs its grouped form with an expiry panel
+and recipe inspiration. The pages use separate SCSS modules, shared page/section
+headings, panels, field wrappers, and action rows.
+
+Recipe rows stretch cards to the same height, keep image ratios consistent, and
+anchor metadata and guide buttons at the bottom. The shared summary control now
+centers its text like other buttons while preserving native keyboard behavior.
+Expanded guides grow naturally without clipping their content. Featured and
+compact variants retain the same semantic recipe template.
+
+Text groups have explicit gaps; labels stay with their fields; action rows reserve
+space above buttons. The weekly table scrolls within its own focusable region on
+small screens. Its contents are not hidden to force the page to fit.
+The plan-name pattern escapes its literal hyphen for modern HTML validation.
+
+Search/filter behavior, persistent grocery state, and Pantry API integration remain
+part of Lab 4. The full custom grid, motion, utilities, and print styles remain
+stages 5 and 6 of Lab 3.

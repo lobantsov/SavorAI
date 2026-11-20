@@ -4,6 +4,9 @@
   @include d.grid($gap: d.space(3));
   min-width: 0;
 
+  &__field { @include d.grid($gap: d.space(2)); min-width: 0; }
+  &__actions { @include d.flex($gap: d.space(3), $wrap: wrap); padding-top: d.space(2); }
+
   &__group {
     @include d.grid($gap: d.space(3));
     min-width: 0;

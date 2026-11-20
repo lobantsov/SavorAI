@@ -1,0 +1,44 @@
+@use "../abstracts" as d;
+
+.page-heading {
+  @include d.grid($gap: d.space(3));
+  padding-block: d.space(3);
+  &__eyebrow { color: var(--color-secondary); font-size: d.rem(12); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  &__title { max-width: 29ch; font-size: clamp(#{d.rem(30)}, 1.5rem + 1.5vw, #{d.rem(42)}); letter-spacing: -0.035em; }
+  &__accent { color: var(--color-primary-strong); }
+  &__description { max-width: 68ch; color: var(--color-text-muted); }
+}
+
+.section-heading {
+  @include d.flex($direction: column, $align: flex-start, $gap: d.space(4));
+  &__content { @include d.grid($gap: d.space(2)); min-width: 0; }
+  &__title { font-size: d.rem(24); line-height: 1.3; }
+  &__description { color: var(--color-text-muted); font-size: d.rem(14); }
+  &__eyebrow { color: var(--color-secondary); font-size: d.rem(12); font-weight: 600; }
+  .button { flex-shrink: 0; }
+  @include d.respond(tablet) { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+.panel {
+  @include d.grid($gap: d.space(5));
+  align-content: start;
+  min-width: 0;
+  padding: d.space(4);
+  border: 1px solid var(--color-surface-container);
+  border-radius: d.token(d.$radii, large);
+  background-color: var(--color-surface);
+  @include d.respond(tablet) { padding: d.space(5); }
+}
+
+.pantry-callout:not(.home-callout) {
+  @include d.flex($direction: column, $align: flex-start, $gap: d.space(5));
+  padding: d.space(5);
+  border: 1px solid d.color-mix(d.palette(secondary), d.palette(surface), 18%);
+  border-radius: d.token(d.$radii, large);
+  background-color: d.color-mix(d.palette(secondary), d.palette(surface), 5%);
+  .pantry-callout__content { @include d.grid($gap: d.space(2)); max-width: 60ch; }
+  .pantry-callout__title { font-size: d.rem(24); }
+  .pantry-callout__description { color: var(--color-text-muted); font-size: d.rem(14); }
+  .pantry-callout__button { flex-shrink: 0; }
+  @include d.respond(tablet) { flex-direction: row; align-items: center; justify-content: space-between; padding: d.space(6); }
+}

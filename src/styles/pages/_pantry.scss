@@ -1,0 +1,19 @@
+@use "../abstracts" as d;
+
+.pantry-layout { @include d.grid($gap: d.space(5)); align-items: start; @include d.respond(desktop) { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); } }
+.pantry-form {
+  &__form { gap: d.space(5); }
+  &__pair { @include d.grid($gap: d.space(4)); @include d.respond(tablet) { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; .form__label { min-height: 2.8em; } } }
+  &__upload { padding: d.space(4); border: 1px dashed var(--color-border-strong); border-radius: d.token(d.$radii,small); background-color: var(--color-background); }
+  &__submit { width: 100%; }
+}
+.pantry-sidebar { @include d.grid($gap: d.space(5)); min-width: 0; }
+.expiry-radar {
+  &__list { @include d.grid($gap: d.space(3)); margin: 0; padding: 0; list-style: none; }
+  &__item { @include d.flex($justify: space-between,$gap: d.space(3),$wrap: wrap); padding-block: d.space(3); border-bottom: 1px solid var(--color-surface-container); &:last-child { border-bottom: 0; padding-bottom: 0; } }
+  &__name { font-size: d.rem(14); font-weight: 600; }
+  &__status { padding: d.space(1) d.space(2); border-radius: d.token(d.$radii,pill); background-color: var(--color-warning); color: var(--color-text); font-size: d.rem(12); }
+  &__status--soon { background-color: d.color-mix(d.palette(primary),d.palette(surface),12%); color: var(--color-primary-strong); }
+  &__status--ready { background-color: d.color-mix(d.palette(secondary),d.palette(surface),8%); color: var(--color-secondary); }
+}
+.pantry-recipes { @include d.grid($gap: d.space(5)); &__grid { grid-template-columns: minmax(0,1fr); } }

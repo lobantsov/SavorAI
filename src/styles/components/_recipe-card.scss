@@ -3,7 +3,11 @@
 
 .recipe-grid {
   @include d.grid();
-  align-items: start;
+  align-items: stretch;
+  // Equal closed-card tracks also keep stacked cards consistent in the pantry.
+  grid-auto-rows: 1fr;
+  // An expanded guide may grow independently; never clip or stretch every row.
+  &:has(details[open]) { grid-auto-rows: auto; }
 
   @include d.respond(tablet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @include d.respond(desktop) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -12,12 +16,14 @@
 .recipe-card {
   @include d.flex($direction: column, $align: stretch, $gap: 0);
   min-width: 0;
+  height: 100%;
   border: 1px solid var(--color-border);
   border-radius: d.token(d.$radii, large);
   background-color: var(--color-surface);
   box-shadow: d.token(d.$shadows, card);
 
   &__picture {
+    flex-shrink: 0;
     overflow: hidden;
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
@@ -29,7 +35,8 @@
   &__body {
     @include d.flex($direction: column, $align: stretch, $gap: d.space(3));
     flex: 1;
-    padding: d.space(4);
+    min-width: 0;
+    padding: d.space(5);
   }
 
   &__category {
@@ -48,20 +55,25 @@
 
   &__meta {
     @include d.flex($gap: d.space(3), $wrap: wrap);
+    margin-top: auto;
     padding-top: d.space(3);
     border-top: 1px solid var(--color-surface-container);
     color: var(--color-text-muted);
     font-size: d.rem(12);
   }
 
-  &__details { margin-top: auto; }
+  &__details { margin-top: 0; }
 
   &__summary {
     @include button.appearance;
-    display: list-item;
+    display: flex;
     width: 100%;
-    list-style-position: inside;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::before { content: "▸"; }
   }
+
+  &__details[open] &__summary::before { content: "▾"; }
 
   &__instructions {
     @include d.grid($gap: d.space(3));
@@ -72,4 +84,17 @@
 
   &__ingredients, &__steps { margin: 0; padding-inline-start: d.space(5); }
   &__ingredients li + li, &__steps li + li { margin-top: d.space(2); }
+}
+
+
+.recipe-card--compact {
+  @include d.respond(tablet) {
+    display: grid;
+    grid-template-columns: minmax(0,0.7fr) minmax(0,1.3fr);
+    .recipe-card__picture { grid-row: 1; grid-column: 1; border-start-start-radius: inherit; border-start-end-radius: 0; border-end-start-radius: inherit; }
+    .recipe-card__image { height: 100%; min-height: d.rem(260); aspect-ratio: auto; }
+    .recipe-card__body { grid-row: 1; grid-column: 2; }
+    .recipe-card__title { font-size: d.rem(16); }
+    .recipe-card__summary { padding-inline: d.space(3); }
+  }
 }

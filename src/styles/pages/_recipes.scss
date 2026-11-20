@@ -1,0 +1,28 @@
+@use "../abstracts" as d;
+
+.catalog-layout { @include d.grid($gap: d.space(5)); align-items: start; }
+.catalog-sidebar { min-width: 0; }
+.catalog-filters {
+  display: block;
+  &__summary { padding-block: d.space(2); color: var(--color-text); font-size: d.rem(18); font-weight: 700; list-style-position: inside; }
+  &[open] &__summary { margin-bottom: d.space(5); }
+}
+.catalog-controls {
+  gap: d.space(5);
+  .form__group { padding: d.space(3); gap: d.space(1); }
+  .form__legend { font-size: d.rem(14); }
+  .form__actions { align-items: stretch; }
+  .button { width: 100%; }
+}
+.catalog {
+  @include d.grid($gap: d.space(5));
+  min-width: 0;
+  &__count { padding: d.space(1) d.space(3); border-radius: d.token(d.$radii,pill); background-color: var(--color-surface-container); color: var(--color-text); font-size: d.rem(13); white-space: nowrap; }
+}
+@include d.respond(tablet) {
+  .catalog-controls { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; .form__group { grid-row: span 2; } .form__actions { grid-column: 1 / -1; } .button { width: auto; } }
+}
+@include d.respond(desktop) {
+  .catalog-layout { grid-template-columns: d.rem(256) minmax(0,1fr); }
+  .catalog-controls { grid-template-columns: minmax(0,1fr); .form__group { grid-row: auto; } .button { width: 100%; } .form__actions { flex-direction: column; } }
+}

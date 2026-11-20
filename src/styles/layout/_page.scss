@@ -9,6 +9,7 @@
   &__main {
     @include d.container();
     display: grid;
+    align-content: start;
     gap: d.space(6);
     flex: 1;
     padding-block: d.space(6) d.space(8);

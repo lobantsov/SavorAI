@@ -1,23 +1,47 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="AI Pantry Studio & Vision Scanner with SavorAI, your recipe and pantry planning companion."><title>AI Pantry Studio & Vision Scanner | SavorAI</title>
-<link rel="stylesheet" href="./src/styles/main.scss">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan a meal from the ingredients in your pantry with SavorAI.">
+  <title>AI Pantry Studio & Vision Scanner | SavorAI</title>
+  <link rel="stylesheet" href="./src/styles/main.scss">
 </head>
 <body class="page page--pantry">
 <%- include('./src/templates/partials/header.ejs', { page: 'pantry' }) %>
-<main class="page__main" id="main" tabindex="-1">
+<main class="page__main pantry-page" id="main" tabindex="-1">
 
-<header class="page-heading"><h1 data-i18n="pantry.title">AI Pantry Studio &amp; Vision Scanner</h1><p>Describe your ingredients and plan your next meal.</p></header>
-<section class="pantry-form" aria-labelledby="pantry-form-title"><h2 id="pantry-form-title">Your Pantry</h2><p id="pantry-help" class="form__help">Enter the ingredients you have and choose your meal preferences.</p>
-<form action="./pantry.html" method="get" aria-describedby="pantry-help" class="form"><fieldset class="form__group"><legend class="form__legend">Available ingredients</legend><label for="ingredients" class="form__label">Ingredients (required)</label><textarea id="ingredients" name="ingredients" required minlength="3" maxlength="500" placeholder="Salmon, spinach, rice" class="form__control"></textarea><label for="pantry-photo" class="form__label">Fridge photo (optional)</label><input id="pantry-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help" class="form__control"><p id="photo-help" class="form__help">Choose a JPEG, PNG, or WebP image. Photos are not uploaded.</p></fieldset>
-<fieldset class="form__group"><legend class="form__legend">Meal preferences</legend><label for="servings" class="form__label">Servings</label><input id="servings" name="servings" type="number" min="1" max="12" value="2" required class="form__control"><label for="max-time" class="form__label">Maximum cooking time in minutes</label><input id="max-time" name="minutes" type="number" min="5" max="180" step="5" value="30" required class="form__control"><label for="diet" class="form__label">Diet</label><select id="diet" name="diet" class="form__control"><option value="any">Any diet</option><option value="vegetarian">Vegetarian</option><option value="gluten-free">Gluten-free</option></select><label for="allergies" class="form__label">Allergies or exclusions</label><input id="allergies" name="allergies" maxlength="120" placeholder="Peanuts, shellfish" class="form__control"></fieldset>
-<fieldset class="form__group"><legend class="form__legend">Save your meal plan</legend><label for="plan-name" class="form__label">Plan name (required)</label><input id="plan-name" name="plan" required pattern="[A-Za-z0-9][A-Za-z0-9 ',-]{2,59}" minlength="3" maxlength="60" placeholder="My weekly dinner plan" title="Use 3 to 60 English letters, numbers, spaces, apostrophes, commas, or hyphens." class="form__control"></fieldset><button type="submit" class="button form__submit">Preview pantry preferences</button></form></section>
-<aside class="expiry-radar" aria-labelledby="expiry-title"><h2 id="expiry-title">Expiry Radar</h2><p>Example pantry inventory. Check package labels before use.</p><ul><li>Fresh salmon: use within 2 days</li><li>Baby spinach: use within 3 days</li><li>Avocados: ripe and ready</li></ul></aside>
-<section class="pantry-recipes" aria-labelledby="pantry-recipes-title"><h2 id="pantry-recipes-title">Recipe Inspiration for Your Pantry</h2><div class="recipe-grid">
-<% for (const recipe of recipes.slice(0,2)) { %>
-<%- include('./src/templates/partials/card.ejs', { recipe }) %>
-<% } %>
-</div></section>
+  <header class="page-heading"><p class="page-heading__eyebrow">Less waste. More possibilities.</p><h1 class="page-heading__title" data-i18n="pantry.title">AI Pantry Studio <span class="page-heading__accent">&amp; Vision Scanner</span></h1><p class="page-heading__description">Start with what you have. Add your ingredients and preferences to plan a meal that works for you.</p></header>
+  <div class="pantry-layout">
+    <section class="pantry-form panel" aria-labelledby="pantry-form-title">
+      <header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="pantry-form-title">Your Pantry</h2><p class="section-heading__description" id="pantry-help">Enter the ingredients you have and choose your meal preferences.</p></div></header>
+      <form class="form pantry-form__form" action="./pantry.html" method="get" aria-describedby="pantry-help">
+        <fieldset class="form__group"><legend class="form__legend">Available ingredients</legend>
+          <div class="form__field"><label class="form__label" for="ingredients">Ingredients (required)</label><textarea class="form__control" id="ingredients" name="ingredients" required minlength="3" maxlength="500" placeholder="Salmon, spinach, rice"></textarea></div>
+          <div class="form__field pantry-form__upload"><label class="form__label" for="pantry-photo">Fridge photo (optional)</label><input class="form__control" id="pantry-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help"><p class="form__help" id="photo-help">Choose a JPEG, PNG, or WebP image. Photos are not uploaded.</p></div>
+        </fieldset>
+        <fieldset class="form__group"><legend class="form__legend">Meal preferences</legend>
+          <div class="pantry-form__pair">
+            <div class="form__field"><label class="form__label" for="servings">Servings</label><input class="form__control" id="servings" name="servings" type="number" min="1" max="12" value="2" required></div>
+            <div class="form__field"><label class="form__label" for="max-time">Cooking time (minutes)</label><input class="form__control" id="max-time" name="minutes" type="number" min="5" max="180" step="5" value="30" required></div>
+          </div>
+          <div class="form__field"><label class="form__label" for="diet">Diet</label><select class="form__control" id="diet" name="diet"><option value="any">Any diet</option><option value="vegetarian">Vegetarian</option><option value="gluten-free">Gluten-free</option></select></div>
+          <div class="form__field"><label class="form__label" for="allergies">Allergies or exclusions</label><input class="form__control" id="allergies" name="allergies" maxlength="120" placeholder="Peanuts, shellfish"></div>
+        </fieldset>
+        <fieldset class="form__group"><legend class="form__legend">Save your meal plan</legend><div class="form__field"><label class="form__label" for="plan-name">Plan name (required)</label><input class="form__control" id="plan-name" name="plan" required pattern="[A-Za-z0-9][A-Za-z0-9 ',\-]{2,59}" minlength="3" maxlength="60" placeholder="My weekly dinner plan" title="Use 3 to 60 English letters, numbers, spaces, apostrophes, commas, or hyphens."></div></fieldset>
+        <div class="form__actions"><button class="button pantry-form__submit" type="submit">Preview pantry preferences</button></div>
+      </form>
+    </section>
+    <div class="pantry-sidebar">
+      <aside class="expiry-radar panel" aria-labelledby="expiry-title">
+        <header class="section-heading"><div class="section-heading__content"><p class="section-heading__eyebrow">Use it while it's fresh</p><h2 class="section-heading__title" id="expiry-title">Expiry Radar</h2><p class="section-heading__description">Example inventory. Always check package labels before use.</p></div></header>
+        <ul class="expiry-radar__list"><li class="expiry-radar__item"><span class="expiry-radar__name">Fresh salmon</span><span class="expiry-radar__status expiry-radar__status--soon">Use within 2 days</span></li><li class="expiry-radar__item"><span class="expiry-radar__name">Baby spinach</span><span class="expiry-radar__status">Use within 3 days</span></li><li class="expiry-radar__item"><span class="expiry-radar__name">Avocados</span><span class="expiry-radar__status expiry-radar__status--ready">Ripe and ready</span></li></ul>
+      </aside>
+      <section class="pantry-recipes" aria-labelledby="pantry-recipes-title"><header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="pantry-recipes-title">Pantry Inspiration</h2><p class="section-heading__description">Fresh ideas for the ingredients you love.</p></div></header><div class="recipe-grid pantry-recipes__grid"><% for (const recipe of recipes.slice(0,2)) { %><%- include('./src/templates/partials/card.ejs', { recipe, variant: 'compact' }) %><% } %></div></section>
+    </div>
+  </div>
+
 </main>
 <%- include('./src/templates/partials/footer.ejs') %>
-</body></html>
+</body>
+</html>

@@ -1,21 +1,47 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="My Saved Recipes & Collections with SavorAI, your recipe and pantry planning companion."><title>My Saved Recipes & Collections | SavorAI</title>
-<link rel="stylesheet" href="./src/styles/main.scss">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Keep your favorite recipes, weekly meal plan, and grocery checklist together.">
+  <title>My Saved Recipes & Collections | SavorAI</title>
+  <link rel="stylesheet" href="./src/styles/main.scss">
 </head>
 <body class="page page--collections">
 <%- include('./src/templates/partials/header.ejs', { page: 'collections' }) %>
-<main class="page__main" id="main" tabindex="-1">
+<main class="page__main collections-page" id="main" tabindex="-1">
 
-<header class="page-heading"><h1 data-i18n="collections.title">My Saved Recipes &amp; Collections</h1><p>Your personal cooking inspiration, ready for the week ahead.</p></header>
-<nav class="collection-nav" aria-label="Recipe collections"><ul><li><a href="#favorites">Favorites</a></li><li><a href="#weekly-plan">Weekly plan</a></li><li><a href="#grocery-list">Grocery list</a></li></ul></nav>
-<section id="favorites" aria-labelledby="favorites-title"><h2 id="favorites-title">Favorites</h2><p>A collection of recipes to inspire your weekly meals.</p><div class="recipe-grid">
-<% for (const recipe of recipes.slice(0,3)) { %>
-<%- include('./src/templates/partials/card.ejs', { recipe }) %>
-<% } %>
-</div></section>
-<section id="weekly-plan" aria-labelledby="weekly-title"><h2 id="weekly-title">Smart Pantry &amp; Weekly Grocery Sync</h2><table class="meal-plan"><caption>Example weekday dinner plan for two people</caption><thead><tr><th scope="col">Day</th><th scope="col">Dinner</th><th scope="col">Preparation time</th></tr></thead><tbody><% for (const [i, day] of ['Monday','Tuesday','Wednesday','Thursday','Friday'].entries()) { %><tr><th scope="row"><%= day %></th><td><%= recipes[i].name %></td><td><%= recipes[i].minutes %> minutes</td></tr><% } %></tbody></table></section>
-<section id="grocery-list" aria-labelledby="grocery-title"><h2 id="grocery-title">Grocery Checklist</h2><form class="grocery-list form"><fieldset class="form__group"><legend class="form__legend">Ingredients to pick up</legend><label class="form__choice"><input type="checkbox" name="groceries" value="salmon" class="form__checkbox"> Fresh salmon</label><label class="form__choice"><input type="checkbox" name="groceries" value="quinoa" class="form__checkbox"> Quinoa</label><label class="form__choice"><input type="checkbox" name="groceries" value="spinach" class="form__checkbox"> Baby spinach</label><label class="form__choice"><input type="checkbox" name="groceries" value="lemon" class="form__checkbox"> Lemons</label></fieldset></form></section>
+  <header class="page-heading"><p class="page-heading__eyebrow">Your personal cookbook</p><h1 class="page-heading__title" data-i18n="collections.title">My Saved Recipes <span class="page-heading__accent">&amp; Collections</span></h1><p class="page-heading__description">Your cooking inspiration, all in one place. Plan the week ahead and make your next grocery trip a little easier.</p></header>
+  <dl class="stats-grid">
+    <div class="stats-grid__item"><dt class="stats-grid__label">Favorite recipes</dt><dd class="stats-grid__value"><%= recipes.slice(0,3).length %></dd></div>
+    <div class="stats-grid__item"><dt class="stats-grid__label">Planned dinners</dt><dd class="stats-grid__value">5</dd></div>
+    <div class="stats-grid__item"><dt class="stats-grid__label">Planned cooking time</dt><dd class="stats-grid__value"><%= recipes.slice(0,5).reduce((sum,recipe) => sum + recipe.minutes,0) %> <span class="stats-grid__unit">min</span></dd></div>
+    <div class="stats-grid__item"><dt class="stats-grid__label">Grocery items</dt><dd class="stats-grid__value">4</dd></div>
+  </dl>
+  <nav class="collection-nav" aria-label="Recipe collections"><ul class="collection-nav__list"><li><a class="collection-nav__link" href="#favorites">Favorites</a></li><li><a class="collection-nav__link" href="#weekly-plan">Weekly plan</a></li><li><a class="collection-nav__link" href="#grocery-list">Grocery list</a></li></ul></nav>
+  <section class="saved-recipes" id="favorites" aria-labelledby="favorites-title">
+    <header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="favorites-title">Favorites</h2><p class="section-heading__description">A few favorites to inspire your weekly meals.</p></div><a class="button button--outline" href="./recipes.html">Browse recipes</a></header>
+    <div class="recipe-grid"><% for (const recipe of recipes.slice(0,3)) { %><%- include('./src/templates/partials/card.ejs', { recipe }) %><% } %></div>
+  </section>
+  <div class="planning-layout">
+    <section class="weekly-plan panel" id="weekly-plan" aria-labelledby="weekly-title">
+      <header class="section-heading"><div class="section-heading__content"><p class="section-heading__eyebrow">Make room for good food</p><h2 class="section-heading__title" id="weekly-title">Your Weekly Meal Plan</h2><p class="section-heading__description">Five dinner ideas to take the guesswork out of your week.</p></div></header>
+      <div class="meal-plan-wrapper" role="region" aria-label="Weekly dinner plan, scroll horizontally on small screens" tabindex="0">
+        <table class="meal-plan"><caption>Example weekday dinner plan for two people</caption><thead><tr><th scope="col">Day</th><th scope="col">Dinner</th><th scope="col">Prep time</th></tr></thead><tbody><% for (const [i,day] of ['Monday','Tuesday','Wednesday','Thursday','Friday'].entries()) { %><tr><th scope="row"><%= day %></th><td><%= recipes[i].name %></td><td><%= recipes[i].minutes %> min</td></tr><% } %></tbody></table>
+      </div>
+    </section>
+    <section class="grocery-panel panel" id="grocery-list" aria-labelledby="grocery-title">
+      <header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="grocery-title">Grocery Checklist</h2><p class="section-heading__description">A few essentials for the meals ahead.</p></div></header>
+      <form class="grocery-list form"><fieldset class="form__group grocery-list__group"><legend class="form__legend">Ingredients to pick up</legend>
+        <label class="form__choice grocery-list__item"><input class="form__checkbox" type="checkbox" name="groceries" value="salmon"><span>Fresh salmon</span></label>
+        <label class="form__choice grocery-list__item"><input class="form__checkbox" type="checkbox" name="groceries" value="quinoa"><span>Quinoa</span></label>
+        <label class="form__choice grocery-list__item"><input class="form__checkbox" type="checkbox" name="groceries" value="spinach"><span>Baby spinach</span></label>
+        <label class="form__choice grocery-list__item"><input class="form__checkbox" type="checkbox" name="groceries" value="lemon"><span>Lemons</span></label>
+      </fieldset></form>
+    </section>
+  </div>
+
 </main>
 <%- include('./src/templates/partials/footer.ejs') %>
-</body></html>
+</body>
+</html>
