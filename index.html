@@ -44,7 +44,7 @@
     </header>
     <div class="recipe-grid popular__grid">
       <% for (const recipe of recipes.slice(1,4)) { %>
-      <%- include('./src/templates/partials/card.ejs', { recipe }) %>
+      <%- include('./src/templates/partials/card.ejs', { recipe, imageSizes: '(min-width: 1280px) 384px, (min-width: 768px) calc(33.3vw - 27px), calc(100vw - 32px)' }) %>
       <% } %>
     </div>
   </section>

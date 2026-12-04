@@ -13,6 +13,7 @@
     gap: d.space(6);
     flex: 1;
     padding-block: d.space(6) d.space(8);
+    @include d.animate(fade, slow);
   }
 
   &__main > * { min-width: 0; }
@@ -28,6 +29,7 @@
   background-color: var(--color-secondary);
   color: var(--color-surface);
   transform: translateY(calc(-100% - #{d.space(4)}));
+  @include d.transition(transform);
 
   &:focus { transform: translateY(0); }
 }

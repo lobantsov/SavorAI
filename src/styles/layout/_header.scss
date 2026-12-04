@@ -1,6 +1,7 @@
 @use "../abstracts" as d;
 
 .site-header {
+  @include d.animate(slide);
   border-bottom: 1px solid var(--color-surface-container);
   background-color: var(--color-surface);
 
@@ -47,14 +48,23 @@
     font-weight: 500;
     line-height: 1.4;
     text-align: center;
-    text-decoration: none;
+    // Underline fades in and moves closer to the text on hover.
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.6em;
+    @include d.transition(background-color, color, text-decoration-color, text-underline-offset);
 
-    &:hover { background-color: var(--color-surface-muted); color: var(--color-primary-strong); }
+    &:hover {
+      background-color: var(--color-surface-muted);
+      color: var(--color-primary-strong);
+      text-decoration-color: currentColor;
+      text-underline-offset: 0.3em;
+    }
     &[aria-current="page"] {
-      background-color: d.color-mix(d.palette(primary), d.palette(surface), 12%);
+      background-color: d.tint(primary, 12%);
       color: var(--color-primary-strong);
       font-weight: 700;
-      text-decoration: underline;
+      text-decoration-color: currentColor;
       text-underline-offset: 0.3em;
     }
   }

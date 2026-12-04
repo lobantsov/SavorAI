@@ -6,6 +6,7 @@
   min-height: d.rem(44);
   color: var(--color-text);
   text-decoration: none;
+  @include d.transition(color);
 
   &__mark { flex: 0 0 auto; color: var(--color-primary-strong); }
   &__name { font-size: d.rem(20); font-weight: 700; letter-spacing: -0.04em; }

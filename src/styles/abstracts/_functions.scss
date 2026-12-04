@@ -4,7 +4,6 @@
 @use "sass:meta";
 @use "variables" as tokens;
 
-// Accept both rem(24) and rem(24px); fail early on incompatible units.
 @function rem($value, $base: tokens.$font-size-base) {
   @if meta.type-of($value) != number or meta.type-of($base) != number {
     @error "rem() expects numeric pixel values.";
@@ -27,7 +26,22 @@
 @function palette($name) { @return token(tokens.$colors, $name); }
 @function space($step) { @return rem(token(tokens.$spacing, $step)); }
 
-// Compile-time sRGB mixing for later hover states and soft backgrounds.
 @function color-mix($first, $second, $weight: 50%) {
   @return color.mix($first, $second, $weight, $method: rgb);
+}
+
+// Light tint of a palette color on the surface color: tint(secondary, 8%).
+@function tint($name, $weight, $base: surface) {
+  @return color-mix(palette($name), palette($base), $weight);
+}
+
+@function duration($name) { @return token(tokens.$motion-durations, $name); }
+
+// Width of a column spanning $span of $columns tracks inside a flex row with gap.
+// (100% + gutter) * span / columns - gutter keeps the sum of a full row at exactly 100%.
+@function col-width($span, $columns: tokens.$grid-columns, $gutter: var(--grid-gutter, #{rem(tokens.$grid-gutter)})) {
+  @if meta.type-of($span) != number or $span < 1 or $span > $columns {
+    @error "col-width() expects a span from 1 to #{$columns}, got #{$span}.";
+  }
+  @return calc((100% + #{$gutter}) * #{math.div($span, $columns)} - #{$gutter});
 }

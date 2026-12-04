@@ -1,0 +1,73 @@
+@use "../abstracts" as d;
+
+// Print: black text on white, no navigation or forms, recipes kept whole.
+@media print {
+  @page { margin: 1.5cm; }
+
+  :root {
+    --color-background: #fff;
+    --color-surface: #fff;
+    --color-surface-muted: #fff;
+    --color-text: #000;
+    --color-text-muted: #333;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body { font-size: 11pt; line-height: 1.45; }
+
+  .skip-link,
+  .site-nav,
+  .site-footer__nav,
+  .recipe-search,
+  .catalog-sidebar,
+  .collection-nav,
+  .pantry-callout,
+  .button,
+  form { display: none !important; }
+
+  .site-header,
+  .site-footer { border: 0; background: none; }
+
+  .page__main { padding-block: 0; }
+
+  a { color: inherit; text-decoration: underline; }
+  // Show where external links go; internal links are meaningless on paper.
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+
+  h1, h2, h3 { break-after: avoid; }
+  .recipe-card,
+  .panel,
+  table,
+  figure,
+  picture { break-inside: avoid; }
+
+  // Single column on paper: hidden sidebars must not keep their grid tracks.
+  .catalog-layout,
+  .pantry-layout,
+  .recipe-grid { display: block; }
+  .recipe-card {
+    display: block;
+    height: auto;
+    margin-bottom: d.space(5);
+    border-color: #999;
+  }
+  .recipe-card__picture { max-width: 8cm; }
+
+  // Cooking guides are useful on paper: print them even when collapsed.
+  .recipe-card__summary { display: none; }
+  .recipe-card__details::details-content { content-visibility: visible; display: block; }
+  .recipe-card__instructions { padding-top: 0; }
+
+  .meal-plan-wrapper { overflow: visible; border: 0; }
+  .meal-plan { min-width: 0; }
+  .meal-plan th,
+  .meal-plan td { border-bottom: 1px solid #999; }
+}

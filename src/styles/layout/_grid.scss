@@ -1,1 +1,29 @@
-// Custom container, row, column, and gutter system will be added in stage 5.
+@use "../abstracts" as d;
+
+// Custom grid built on d.grid-container / d.grid-row / d.grid-col.
+// Markup: <div class="grid grid--gutter-large">
+//           <div class="grid__col grid__col--tablet-6 grid__col--desktop-4">...</div>
+//         </div>
+// Components can also use the mixins directly (see footer, stats, kitchen steps).
+
+.container { @include d.grid-container; }
+
+.grid {
+  @include d.grid-row;
+
+  @each $name, $value in d.$grid-gutters {
+    &--gutter-#{$name} { --grid-gutter: #{d.rem($value)}; }
+  }
+
+  &__col { @include d.grid-col; }
+
+  // Only the spans the layouts need, to keep the compiled CSS small.
+  $spans: (3, 4, 6, 8, 12);
+  @each $breakpoint in (tablet, desktop) {
+    @include d.respond($breakpoint) {
+      @each $span in $spans {
+        &__col--#{$breakpoint}-#{$span} { width: d.col-width($span); }
+      }
+    }
+  }
+}

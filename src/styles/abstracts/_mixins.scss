@@ -1,10 +1,26 @@
+@use "sass:list";
+@use "sass:map";
 @use "variables" as tokens;
 @use "functions" as fn;
+
+// ---------------------------------------------------------------------------
+// Media queries
+// ---------------------------------------------------------------------------
 
 @mixin respond($breakpoint) {
   $width: fn.token(tokens.$breakpoints, $breakpoint);
   @media (min-width: fn.rem($width)) { @content; }
 }
+
+// Styles for viewports narrower than a breakpoint (used by visibility utilities).
+@mixin respond-below($breakpoint) {
+  $width: fn.token(tokens.$breakpoints, $breakpoint);
+  @media (max-width: calc(#{fn.rem($width)} - 0.02px)) { @content; }
+}
+
+// ---------------------------------------------------------------------------
+// Layout
+// ---------------------------------------------------------------------------
 
 @mixin container($max-width: tokens.$container-max-width) {
   width: 100%;
@@ -25,16 +41,157 @@
   flex-wrap: $wrap;
 }
 
-// Basic layout helper; container/row/column grid will be added in stage 5.
+// Simple CSS grid with equal tracks.
 @mixin grid($columns: 1, $gap: fn.rem(tokens.$grid-gutter)) {
   display: grid;
   grid-template-columns: repeat($columns, minmax(0, 1fr));
   gap: $gap;
 }
 
+// Column on phones, a single aligned row from $breakpoint (section headers, callouts).
+@mixin stack-to-row($gap: fn.space(4), $breakpoint: tablet) {
+  @include flex($direction: column, $align: flex-start, $gap: $gap);
+  @include respond($breakpoint) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Custom 12-column grid: container -> row -> col, with configurable gutters.
+// Gutters are stored in --grid-gutter so columns can calculate exact widths.
+// ---------------------------------------------------------------------------
+
+@mixin grid-container($max-width: tokens.$container-max-width) {
+  @include container($max-width);
+}
+
+@mixin grid-row($gutter: base, $row-gap: null) {
+  $value: $gutter;
+  @if map.has-key(tokens.$grid-gutters, $gutter) { $value: fn.rem(map.get(tokens.$grid-gutters, $gutter)); }
+  @if not $row-gap { $row-gap: var(--grid-gutter); }
+  --grid-gutter: #{$value};
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  column-gap: var(--grid-gutter);
+  row-gap: $row-gap;
+}
+
+// $responsive maps breakpoints to spans: grid-col(12, (tablet: 6, desktop: 4)).
+@mixin grid-col($span: tokens.$grid-columns, $responsive: (), $columns: tokens.$grid-columns) {
+  flex: 0 0 auto;
+  width: fn.col-width($span, $columns);
+  min-width: 0;
+  @each $breakpoint, $value in $responsive {
+    @include respond($breakpoint) { width: fn.col-width($value, $columns); }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Typography and repeated visual patterns
+// ---------------------------------------------------------------------------
+
 @mixin typography($size: tokens.$font-size-base, $weight: 400, $line-height: tokens.$line-height-body, $family: tokens.$font-family-body) {
   font-family: $family;
   font-size: fn.rem($size);
   font-weight: $weight;
   line-height: $line-height;
+}
+
+// Small label above headings.
+@mixin eyebrow($color: var(--color-secondary), $uppercase: false, $weight: 600) {
+  color: $color;
+  font-size: fn.rem(12);
+  font-weight: $weight;
+  @if $uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}
+
+// Secondary text such as descriptions and help messages.
+@mixin muted-text($size: 14) {
+  color: var(--color-text-muted);
+  font-size: fn.rem($size);
+}
+
+// Pill-shaped label: categories, statuses, counters.
+@mixin badge($background, $color: var(--color-text), $padding-x: 2) {
+  padding: fn.space(1) fn.space($padding-x);
+  border-radius: fn.token(tokens.$radii, pill);
+  background-color: $background;
+  color: $color;
+  font-size: fn.rem(12);
+}
+
+// White bordered surface used by cards, panels, and tiles.
+@mixin surface($radius: medium, $border: surface-container) {
+  border: 1px solid var(--color-#{$border});
+  border-radius: fn.token(tokens.$radii, $radius);
+  background-color: var(--color-surface);
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Motion (keyframes live in base/_animations.scss)
+// ---------------------------------------------------------------------------
+
+@mixin transition($properties...) {
+  @if list.length($properties) == 0 { $properties: (background-color, border-color, color); }
+  transition-property: $properties;
+  transition-duration: fn.duration(fast);
+  transition-timing-function: tokens.$transition-easing;
+}
+
+// $name: appear | fade | slide | slide-start | zoom-in | pop | pulse-ring.
+// $duration is a token (fast | base | slow) or a raw time such as 1.6s.
+@mixin animate($name, $duration: base, $delay: 0ms, $iterations: 1) {
+  $time: $duration;
+  @if map.has-key(tokens.$motion-durations, $duration) { $time: fn.duration($duration); }
+  animation: $name $time tokens.$motion-easing $delay $iterations backwards;
+}
+
+// Staggered entrance: every next element waits $step longer.
+// @include stagger(6) on the item itself, or stagger(6, $selector: "> *") on a parent.
+@mixin stagger($count: 6, $step: tokens.$motion-stagger-step, $selector: "&") {
+  @for $i from 2 through $count {
+    #{$selector}:nth-child(#{$i}) { animation-delay: ($i - 1) * $step; }
+  }
+}
+
+// Card-like hover: the element rises and gets a stronger shadow (pointer devices only).
+@mixin hover-lift($distance: 2px, $shadow: floating) {
+  @include transition(box-shadow, transform, border-color, background-color);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: fn.token(tokens.$shadows, $shadow);
+      transform: translateY(fn.rem(-1 * $distance));
+    }
+  }
+}
+
+// Scroll-driven reveal: the block appears while it enters the viewport.
+// Progressive enhancement: only where animation-timeline is supported and the
+// user has not asked for reduced motion; elsewhere the content is simply visible.
+@mixin reveal-on-scroll($name: appear, $range: entry 0% cover 25%) {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: $name linear both;
+      animation-timeline: view();
+      animation-range: $range;
+    }
+  }
 }

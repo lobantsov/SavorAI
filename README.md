@@ -41,7 +41,7 @@ GitHub Pages hosts static files; json-server will require separate hosting for L
 
 - `src/templates`: EJS header, footer, recipe card.
 - `src/data`: sample content used to build the HTML.
-- `public/images`: three WebP widths per image (320, 640, 960).
+- `public/images`: WebP in three widths (320, 640, 960), square WebP crops (320, 512) for art direction, and a 640px JPEG fallback per recipe.
 - `src/styles`: SCSS 7-1 architecture for Lab 3 (see below).
 - `src/js`: ES modules for Lab 4.
 - `api`: starter json-server files, to be adapted to recipes in Lab 4.
@@ -145,3 +145,60 @@ The plan-name pattern escapes its literal hyphen for modern HTML validation.
 Search/filter behavior, persistent grocery state, and Pantry API integration remain
 part of Lab 4. The full custom grid, motion, utilities, and print styles remain
 stages 5 and 6 of Lab 3.
+
+
+## Responsive images
+
+Every recipe photo is a `<picture>` built by `src/templates/partials/card.ejs`:
+
+- a WebP `<source>` with `srcset` (320w, 640w, 960w) and `sizes` that match the real
+  column width on each page (full width on phones, 2 or 3 grid columns on tablet,
+  384px or 291px columns on desktop). Pages can pass their own `imageSizes`;
+- art direction: where the photo column is nearly square (featured card on tablet,
+  compact cards from 768px), a `media` source serves square WebP crops (320w, 512w);
+- a JPEG `<img>` fallback for browsers without WebP, with `width`/`height` (640×480)
+  so the browser reserves space before loading, and a meaningful English `alt`;
+- the featured (LCP) image loads eagerly with `fetchpriority="high"`; the rest use
+  `loading="lazy"` and `decoding="async"`.
+
+
+## Lab 3 — Stages 5–6: grid, utilities, motion, print
+
+Custom grid (bonus). `abstracts/_mixins.scss` provides `grid-container`,
+`grid-row($gutter)` and `grid-col($span, (tablet: n, desktop: n))`. Gutters come from
+the `$grid-gutters` map (none/small/base/large) and are stored in `--grid-gutter`;
+the `col-width()` function calculates exact column widths with that gutter.
+`layout/_grid.scss` exposes them as BEM classes: `.container`, `.grid`,
+`.grid--gutter-*`, `.grid__col--tablet-*`, `.grid__col--desktop-*`
+(used by the collections planning layout). The footer, collection stats and kitchen
+steps use the mixins directly.
+
+Utilities (`base/_utilities.scss`): spacing `.u-mt-*`, `.u-mb-*`, `.u-py-*` generated
+from the spacing scale; visibility `.u-hidden`, `.u-visually-hidden`,
+`.u-hidden-mobile`, `.u-hidden-tablet`, `.u-hidden-desktop`, `.u-print-hidden`,
+`.u-print-only`; animation helpers `.u-animate-*`, `.u-delay-1…4`, `.u-reveal`
+(scroll-driven reveal) and `.u-hover-lift`.
+
+Animations (`base/_animations.scss`): `appear`, `fade`, `slide`, `slide-start`,
+`zoom-in`, `pop` and `pulse-ring` keyframes applied through the `animate()` mixin
+(token or raw duration, delay, iteration count). Motion mixins: `transition()` for
+hover/focus states, `hover-lift()` for cards and tiles, `stagger()` for growing
+delays, `reveal-on-scroll()` for scroll-driven entrance (`animation-timeline: view()`
+inside `@supports`, so older browsers just show the content).
+
+Where motion is used: the header slides down and the page fades in; hero lines and
+recipe cards appear with a stagger, the hero badge zooms in and the featured label
+pops; cards lift on hover while the photo zooms; the guide arrow rotates and the
+guide slides open; nav links get an animated underline; home sections, callouts
+and flavor tiles reveal on scroll; step icons tilt on hover; the main CTA pulses
+three times; collection stats zoom in, pantry radar items slide in and "soon"
+statuses pop. `prefers-reduced-motion: reduce` turns all of this off (scroll
+reveals are not applied at all, other animations finish instantly).
+
+Print (`base/_print.scss`): black on white, navigation, forms and callouts hidden,
+single-column recipes that do not break across pages, cooking guides printed even
+when collapsed, external link URLs shown.
+
+Utilities and print styles are loaded last from `main.scss` so they override
+components. Repeated declaration blocks were moved into mixins (`eyebrow`, `badge`,
+`surface`, `muted-text`, `stack-to-row`, `visually-hidden`) and the `tint()` function.

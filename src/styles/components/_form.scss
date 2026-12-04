@@ -12,9 +12,7 @@
     min-width: 0;
     margin: 0;
     padding: d.space(4);
-    border: 1px solid var(--color-border);
-    border-radius: d.token(d.$radii, medium);
-    background-color: var(--color-surface);
+    @include d.surface($border: border);
   }
 
   &__legend { padding-inline: d.space(2); font-weight: 600; }
@@ -29,6 +27,7 @@
     border-radius: d.token(d.$radii, small);
     background-color: var(--color-surface);
     color: var(--color-text);
+    @include d.transition(border-color, box-shadow);
 
     &::placeholder { opacity: 1; color: var(--color-text-muted); }
     &:hover:not(:disabled) { border-color: var(--color-secondary); }
@@ -56,7 +55,7 @@
     cursor: pointer;
   }
 
-  &__help { color: var(--color-text-muted); font-size: d.rem(14); }
+  &__help { @include d.muted-text; }
   &__submit { justify-self: start; }
   &__reset { justify-self: start; padding-block: d.space(2); }
 }

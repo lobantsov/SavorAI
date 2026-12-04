@@ -17,7 +17,7 @@
 .catalog {
   @include d.grid($gap: d.space(5));
   min-width: 0;
-  &__count { padding: d.space(1) d.space(3); border-radius: d.token(d.$radii,pill); background-color: var(--color-surface-container); color: var(--color-text); font-size: d.rem(13); white-space: nowrap; }
+  &__count { @include d.badge(var(--color-surface-container), $padding-x: 3); font-size: d.rem(13); white-space: nowrap; }
 }
 @include d.respond(tablet) {
   .catalog-controls { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; .form__group { grid-row: span 2; } .form__actions { grid-column: 1 / -1; } .button { width: auto; } }

@@ -5,29 +5,32 @@
   background-color: var(--color-surface-muted);
 
   &__inner {
-    @include d.container();
-    @include d.grid($gap: d.space(6));
+    @include d.grid-container();
+    @include d.grid-row($gutter: large);
     padding-block: d.space(7) d.space(5);
-
-    @include d.respond(tablet) { grid-template-columns: 2fr 1fr; }
   }
 
-  &__intro { @include d.grid($gap: d.space(3)); align-content: start; }
-  &__description { max-width: 42ch; color: var(--color-text-muted); font-size: d.rem(14); }
+  &__intro {
+    @include d.grid-col(12, (tablet: 8));
+    @include d.grid($gap: d.space(3));
+    align-content: start;
+  }
+  &__nav { @include d.grid-col(12, (tablet: 4)); }
+  &__description { @include d.muted-text; max-width: 42ch; }
   &__heading { margin-bottom: d.space(2); font-size: d.rem(16); }
   &__links { margin: 0; padding: 0; list-style: none; }
   &__link {
     display: inline-flex;
     align-items: center;
     min-height: d.rem(44);
-    color: var(--color-text-muted);
-    font-size: d.rem(14);
+    @include d.muted-text;
     text-decoration: none;
+    @include d.transition;
     &:hover { color: var(--color-primary-strong); text-decoration: underline; }
   }
 
   &__copyright {
-    grid-column: 1 / -1;
+    @include d.grid-col;
     padding-top: d.space(5);
     border-top: 1px solid var(--color-border);
     color: var(--color-text-muted);

@@ -37,7 +37,7 @@
       <header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="catalog-title">Recipe Collection</h2><p class="section-heading__description">A little inspiration for every appetite.</p></div><span class="catalog__count"><%= recipes.length %> recipes</span></header>
       <div class="recipe-grid catalog__grid">
         <% for (const recipe of recipes) { %>
-        <%- include('./src/templates/partials/card.ejs', { recipe }) %>
+        <%- include('./src/templates/partials/card.ejs', { recipe, imageSizes: '(min-width: 1280px) 291px, (min-width: 768px) calc(50vw - 28px), calc(100vw - 32px)' }) %>
         <% } %>
       </div>
     </section>

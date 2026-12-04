@@ -18,12 +18,16 @@
   text-decoration: none;
   overflow-wrap: anywhere;
   cursor: pointer;
+  @include d.transition(background-color, border-color, color, transform);
 
   &:hover {
     background-color: d.color-mix(d.palette(primary-strong), d.palette(text), 85%);
   }
 
-  &:active { background-color: d.color-mix(d.palette(primary-strong), d.palette(text), 70%); }
+  &:active {
+    background-color: d.color-mix(d.palette(primary-strong), d.palette(text), 70%);
+    transform: translateY(1px);
+  }
 }
 
 .button {
@@ -39,8 +43,8 @@
     border-color: var(--color-primary-strong);
     color: var(--color-primary-strong);
     background-color: transparent;
-    &:hover { background-color: d.color-mix(d.palette(primary), d.palette(surface), 12%); }
-    &:active { background-color: d.color-mix(d.palette(primary), d.palette(surface), 22%); }
+    &:hover { background-color: d.tint(primary, 12%); }
+    &:active { background-color: d.tint(primary, 22%); }
   }
 
   &:disabled,

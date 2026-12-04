@@ -1,19 +1,20 @@
 @use "../abstracts" as d;
 
 .stats-grid {
-  @include d.grid(2,d.space(3));
-  &__item { @include d.flex($direction: column-reverse, $align: flex-start, $gap: d.space(2)); min-width: 0; padding: d.space(4); border: 1px solid var(--color-surface-container); border-radius: d.token(d.$radii,medium); background-color: var(--color-surface); }
-  &__label { color: var(--color-text-muted); font-size: d.rem(12); }
+  @include d.grid-row(small);
+  margin: 0;
+  &__item { @include d.animate(zoom-in); @include d.stagger(4); @include d.grid-col(6, (tablet: 3)); @include d.flex($direction: column-reverse, $align: flex-start, $gap: d.space(2)); @include d.surface; padding: d.space(4); }
+  &__label { @include d.muted-text(12); }
   &__value { color: var(--color-secondary); font-size: d.rem(30); font-weight: 700; line-height: 1.2; }
   &__unit { font-size: d.rem(14); font-weight: 500; }
-  @include d.respond(tablet) { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
 .collection-nav {
   &__list { @include d.flex($gap: d.space(2),$wrap: wrap); margin: 0; padding: 0; list-style: none; }
-  &__link { @include d.flex($justify: center); min-height: d.rem(44); padding: d.space(2) d.space(4); border: 1px solid var(--color-border); border-radius: d.token(d.$radii,pill); background-color: var(--color-surface); color: var(--color-primary-strong); font-size: d.rem(14); font-weight: 600; text-decoration: none; &:hover { background-color: var(--color-surface-muted); border-color: var(--color-primary-strong); } }
+  &__link { @include d.flex($justify: center); min-height: d.rem(44); padding: d.space(2) d.space(4); border: 1px solid var(--color-border); border-radius: d.token(d.$radii,pill); background-color: var(--color-surface); color: var(--color-primary-strong); font-size: d.rem(14); font-weight: 600; text-decoration: none; @include d.hover-lift(1px, card); &:hover { background-color: var(--color-surface-muted); border-color: var(--color-primary-strong); } }
 }
 .saved-recipes { @include d.grid($gap: d.space(5)); scroll-margin-block-start: d.space(5); }
-.planning-layout { @include d.grid($gap: d.space(5)); align-items: stretch; @include d.respond(desktop) { grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); } }
+// Uses the custom .grid / .grid__col classes in markup (layout/_grid.scss).
+.planning-layout { align-items: stretch; }
 .weekly-plan, .grocery-panel { scroll-margin-block-start: d.space(5); }
 .meal-plan-wrapper { min-width: 0; width: 100%; overflow-x: auto; border: 1px solid var(--color-surface-container); border-radius: d.token(d.$radii,small); }
 .meal-plan {
@@ -21,7 +22,7 @@
   min-width: d.rem(500);
   text-align: start;
   font-size: d.rem(14);
-  caption { padding: d.space(3) d.space(4); background-color: var(--color-surface-muted); color: var(--color-text-muted); font-size: d.rem(12); text-align: start; }
+  caption { @include d.muted-text(12); padding: d.space(3) d.space(4); background-color: var(--color-surface-muted); text-align: start; }
   th, td { padding: d.space(4); border-bottom: 1px solid var(--color-surface-container); vertical-align: top; }
   thead th { color: var(--color-secondary); font-size: d.rem(12); }
   th { text-align: start; }
@@ -33,7 +34,7 @@
 }
 .grocery-list {
   &__group { padding: 0; border: 0; gap: d.space(2); }
-  &__group legend { padding: 0; margin-bottom: d.space(3); color: var(--color-text-muted); font-size: d.rem(13); }
+  &__group legend { @include d.muted-text(13); padding: 0; margin-bottom: d.space(3); }
   &__item { width: 100%; padding: d.space(3); border-radius: d.token(d.$radii,small); background-color: var(--color-surface-muted); }
   &__item:has(:checked) span { text-decoration: line-through; color: var(--color-secondary); }
 }

@@ -1,0 +1,45 @@
+@use "../abstracts" as d;
+
+// Single-purpose helpers. They use !important so they win over component styles.
+
+// Spacing: .u-mt-4, .u-mb-6, .u-py-5 ... generated from the spacing scale.
+// Steps 9-10 are section-level values and are not exposed as utilities.
+$spacing-utilities: (
+  mt: margin-block-start,
+  mb: margin-block-end,
+  py: padding-block,
+);
+
+@each $prefix, $property in $spacing-utilities {
+  @for $step from 0 through 8 {
+    .u-#{$prefix}-#{$step} { #{$property}: d.space($step) !important; }
+  }
+}
+
+// Visibility.
+.u-hidden { display: none !important; }
+.u-visually-hidden { @include d.visually-hidden; }
+
+.u-hidden-mobile { @include d.respond-below(tablet) { display: none !important; } }
+.u-hidden-tablet {
+  @include d.respond(tablet) {
+    @include d.respond-below(desktop) { display: none !important; }
+  }
+}
+.u-hidden-desktop { @include d.respond(desktop) { display: none !important; } }
+
+.u-print-only { display: none !important; }
+@media print {
+  .u-print-only { display: revert !important; }
+  .u-print-hidden { display: none !important; }
+}
+
+// Animation helpers for markup: class="u-animate-fade u-delay-2".
+@each $name in (appear, fade, slide, slide-start, zoom-in, pop) {
+  .u-animate-#{$name} { @include d.animate($name); }
+}
+.u-reveal { @include d.reveal-on-scroll; }
+.u-hover-lift { @include d.hover-lift; }
+@for $i from 1 through 4 {
+  .u-delay-#{$i} { animation-delay: #{$i * 80}ms !important; }
+}

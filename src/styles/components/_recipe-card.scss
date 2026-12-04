@@ -17,10 +17,18 @@
   @include d.flex($direction: column, $align: stretch, $gap: 0);
   min-width: 0;
   height: 100%;
-  border: 1px solid var(--color-border);
-  border-radius: d.token(d.$radii, large);
-  background-color: var(--color-surface);
+  @include d.surface(large, border);
   box-shadow: d.token(d.$shadows, card);
+  @include d.animate(appear);
+  @include d.hover-lift;
+
+  // Staggered entrance for cards in a grid.
+  @include d.stagger(6, 70ms);
+
+  // The photo slowly zooms inside its frame while the card is hovered.
+  @media (hover: hover) {
+    &:hover .recipe-card__image { transform: scale(d.$motion-hover-scale); }
+  }
 
   &__picture {
     flex-shrink: 0;
@@ -30,7 +38,13 @@
     background-color: var(--color-surface-muted);
   }
 
-  &__image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  &__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    @include d.transition(transform);
+    transition-duration: d.duration(slow);
+  }
 
   &__body {
     @include d.flex($direction: column, $align: stretch, $gap: d.space(3));
@@ -40,18 +54,14 @@
   }
 
   &__category {
+    @include d.badge(d.tint(secondary, 8%), var(--color-secondary));
     align-self: flex-start;
     max-width: 100%;
-    padding: d.space(1) d.space(2);
-    border-radius: d.token(d.$radii, pill);
-    background-color: d.color-mix(d.palette(secondary), d.palette(surface), 8%);
-    color: var(--color-secondary);
-    font-size: d.rem(12);
     font-weight: 600;
   }
 
   &__title { font-size: d.rem(18); line-height: 1.35; }
-  &__description { font-size: d.rem(14); color: var(--color-text-muted); }
+  &__description { @include d.muted-text; }
 
   &__meta {
     @include d.flex($gap: d.space(3), $wrap: wrap);
@@ -70,17 +80,24 @@
     width: 100%;
     list-style: none;
     &::-webkit-details-marker { display: none; }
-    &::before { content: "▸"; }
+    &::before {
+      display: inline-block;
+      content: "▸";
+      @include d.transition(transform);
+    }
   }
 
-  &__details[open] &__summary::before { content: "▾"; }
+  // The arrow turns down when the guide is open.
+  &__details[open] &__summary::before { transform: rotate(90deg); }
 
   &__instructions {
     @include d.grid($gap: d.space(3));
+    @include d.muted-text;
     padding-top: d.space(4);
-    font-size: d.rem(14);
-    color: var(--color-text-muted);
   }
+
+  // The guide slides in each time the native <details> opens.
+  &__details[open] &__instructions { @include d.animate(slide, fast); }
 
   &__ingredients, &__steps { margin: 0; padding-inline-start: d.space(5); }
   &__ingredients li + li, &__steps li + li { margin-top: d.space(2); }

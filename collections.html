@@ -23,14 +23,14 @@
     <header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="favorites-title">Favorites</h2><p class="section-heading__description">A few favorites to inspire your weekly meals.</p></div><a class="button button--outline" href="./recipes.html">Browse recipes</a></header>
     <div class="recipe-grid"><% for (const recipe of recipes.slice(0,3)) { %><%- include('./src/templates/partials/card.ejs', { recipe }) %><% } %></div>
   </section>
-  <div class="planning-layout">
-    <section class="weekly-plan panel" id="weekly-plan" aria-labelledby="weekly-title">
+  <div class="planning-layout grid grid--gutter-base">
+    <section class="weekly-plan panel grid__col grid__col--desktop-8" id="weekly-plan" aria-labelledby="weekly-title">
       <header class="section-heading"><div class="section-heading__content"><p class="section-heading__eyebrow">Make room for good food</p><h2 class="section-heading__title" id="weekly-title">Your Weekly Meal Plan</h2><p class="section-heading__description">Five dinner ideas to take the guesswork out of your week.</p></div></header>
       <div class="meal-plan-wrapper" role="region" aria-label="Weekly dinner plan, scroll horizontally on small screens" tabindex="0">
         <table class="meal-plan"><caption>Example weekday dinner plan for two people</caption><thead><tr><th scope="col">Day</th><th scope="col">Dinner</th><th scope="col">Prep time</th></tr></thead><tbody><% for (const [i,day] of ['Monday','Tuesday','Wednesday','Thursday','Friday'].entries()) { %><tr><th scope="row"><%= day %></th><td><%= recipes[i].name %></td><td><%= recipes[i].minutes %> min</td></tr><% } %></tbody></table>
       </div>
     </section>
-    <section class="grocery-panel panel" id="grocery-list" aria-labelledby="grocery-title">
+    <section class="grocery-panel panel grid__col grid__col--desktop-4" id="grocery-list" aria-labelledby="grocery-title">
       <header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="grocery-title">Grocery Checklist</h2><p class="section-heading__description">A few essentials for the meals ahead.</p></div></header>
       <form class="grocery-list form"><fieldset class="form__group grocery-list__group"><legend class="form__legend">Ingredients to pick up</legend>
         <label class="form__choice grocery-list__item"><input class="form__checkbox" type="checkbox" name="groceries" value="salmon"><span>Fresh salmon</span></label>
