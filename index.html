@@ -23,7 +23,7 @@
       </div>
       <button class="button form__submit recipe-search__submit" type="submit" data-i18n="search.submit">Explore recipes <span aria-hidden="true">→</span></button>
     </form>
-    <p class="hero__pantry-link">Need a little help getting started? <a href="./pantry.html">Open AI Pantry Studio <span aria-hidden="true">↗</span></a></p>
+    <p class="hero__pantry-link u-mt-2">Need a little help getting started? <a href="./pantry.html">Open AI Pantry Studio <span aria-hidden="true">↗</span></a></p>
 
     <dl class="hero__highlights">
       <div class="hero__highlight"><dt>Recipes to explore</dt><dd><%= recipes.length %> fresh ideas</dd></div>
@@ -40,7 +40,7 @@
   <section class="popular" aria-labelledby="popular-title">
     <header class="popular__header">
       <div class="popular__intro"><p class="popular__eyebrow">Fresh inspiration</p><h2 class="popular__title" id="popular-title" data-i18n="home.popular">Popular Dishes Generated This Week</h2></div>
-      <a class="button button--outline popular__browse" href="./recipes.html">Explore all recipes <span aria-hidden="true">→</span></a>
+      <a class="button button--outline popular__browse" href="./recipes.html">Explore all recipes <span class="u-hidden-mobile" aria-hidden="true">→</span></a>
     </header>
     <div class="recipe-grid popular__grid">
       <% for (const recipe of recipes.slice(1,4)) { %>
@@ -67,7 +67,7 @@
     </ol>
   </section>
 
-  <section class="flavor-profiles" aria-labelledby="flavors-title">
+  <section class="flavor-profiles u-print-hidden" aria-labelledby="flavors-title">
     <header class="flavor-profiles__header"><p class="flavor-profiles__eyebrow">Explore &amp; discover</p><h2 class="flavor-profiles__title" id="flavors-title">Explore Flavor Profiles</h2></header>
     <ul class="flavor-profiles__list">
       <% for (const [name, id, initial] of [['Italian','2','It'],['Asian-inspired','3','As'],['Mediterranean','1','Me'],['Vegetarian','6','Ve'],['High protein','4','Pr'],['Quick meals','5','20']]) { %>

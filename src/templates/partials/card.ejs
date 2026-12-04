@@ -4,11 +4,9 @@ const isCompact = typeof variant !== 'undefined' && variant === 'compact';
 const imageBase = './images/' + recipe.image;
 const wideSrcset = [320, 640, 960].map(width => `${imageBase}-${width}.webp ${width}w`).join(', ');
 const squareSrcset = [320, 512].map(width => `${imageBase}-square-${width}.webp ${width}w`).join(', ');
-// Art direction: where the photo column is close to square, serve the square crop.
 const squareSource = isFeatured
   ? { media: '(min-width: 768px) and (max-width: 1279.98px)', sizes: 'calc(50vw - 16px)' }
   : isCompact ? { media: '(min-width: 768px)', sizes: '280px' } : null;
-// sizes follow the layout: full width on phones, grid columns on tablet and desktop.
 const defaultSizes = isFeatured
   ? '(min-width: 1280px) 600px, calc(100vw - 32px)'
   : isCompact ? 'calc(100vw - 32px)'

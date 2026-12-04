@@ -34,7 +34,7 @@
       </details>
     </aside>
     <section class="catalog" aria-labelledby="catalog-title">
-      <header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="catalog-title">Recipe Collection</h2><p class="section-heading__description">A little inspiration for every appetite.</p></div><span class="catalog__count"><%= recipes.length %> recipes</span></header>
+      <header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="catalog-title">Recipe Collection</h2><p class="section-heading__description">A little inspiration for every appetite.</p></div><span class="catalog__count u-animate-pop u-delay-3"><%= recipes.length %> recipes</span></header>
       <div class="recipe-grid catalog__grid">
         <% for (const recipe of recipes) { %>
         <%- include('./src/templates/partials/card.ejs', { recipe, imageSizes: '(min-width: 1280px) 291px, (min-width: 768px) calc(50vw - 28px), calc(100vw - 32px)' }) %>
@@ -42,7 +42,7 @@
       </div>
     </section>
   </div>
-  <aside class="pantry-callout" aria-labelledby="catalog-callout-title"><div class="pantry-callout__content"><h2 class="pantry-callout__title" id="catalog-callout-title">Something delicious starts with your pantry.</h2><p class="pantry-callout__description">Tell us what you have and start planning your next meal.</p></div><a class="button button--secondary pantry-callout__button" href="./pantry.html">Open Pantry Studio <span aria-hidden="true">↗</span></a></aside>
+  <aside class="pantry-callout u-mt-5" aria-labelledby="catalog-callout-title"><div class="pantry-callout__content"><h2 class="pantry-callout__title" id="catalog-callout-title">Something delicious starts with your pantry.</h2><p class="pantry-callout__description">Tell us what you have and start planning your next meal.</p></div><a class="button button--secondary pantry-callout__button" href="./pantry.html">Open Pantry Studio <span aria-hidden="true">↗</span></a></aside>
 
 </main>
 <%- include('./src/templates/partials/footer.ejs') %>

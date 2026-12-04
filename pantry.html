@@ -18,7 +18,7 @@
       <form class="form pantry-form__form" action="./pantry.html" method="get" aria-describedby="pantry-help">
         <fieldset class="form__group"><legend class="form__legend">Available ingredients</legend>
           <div class="form__field"><label class="form__label" for="ingredients">Ingredients (required)</label><textarea class="form__control" id="ingredients" name="ingredients" required minlength="3" maxlength="500" placeholder="Salmon, spinach, rice"></textarea></div>
-          <div class="form__field pantry-form__upload"><label class="form__label" for="pantry-photo">Fridge photo (optional)</label><input class="form__control" id="pantry-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help"><p class="form__help" id="photo-help">Choose a JPEG, PNG, or WebP image. Photos are not uploaded.</p></div>
+          <div class="form__field pantry-form__upload"><label class="form__label" for="pantry-photo">Fridge photo (optional)</label><input class="form__control" id="pantry-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help"><p class="form__help u-mt-1" id="photo-help">Choose a JPEG, PNG, or WebP image. Photos are not uploaded.</p></div>
         </fieldset>
         <fieldset class="form__group"><legend class="form__legend">Meal preferences</legend>
           <div class="pantry-form__pair">
@@ -33,11 +33,11 @@
       </form>
     </section>
     <div class="pantry-sidebar">
-      <aside class="expiry-radar panel" aria-labelledby="expiry-title">
+      <aside class="expiry-radar panel u-hover-lift" aria-labelledby="expiry-title">
         <header class="section-heading"><div class="section-heading__content"><p class="section-heading__eyebrow">Use it while it's fresh</p><h2 class="section-heading__title" id="expiry-title">Expiry Radar</h2><p class="section-heading__description">Example inventory. Always check package labels before use.</p></div></header>
         <ul class="expiry-radar__list"><li class="expiry-radar__item"><span class="expiry-radar__name">Fresh salmon</span><span class="expiry-radar__status expiry-radar__status--soon">Use within 2 days</span></li><li class="expiry-radar__item"><span class="expiry-radar__name">Baby spinach</span><span class="expiry-radar__status">Use within 3 days</span></li><li class="expiry-radar__item"><span class="expiry-radar__name">Avocados</span><span class="expiry-radar__status expiry-radar__status--ready">Ripe and ready</span></li></ul>
       </aside>
-      <section class="pantry-recipes" aria-labelledby="pantry-recipes-title"><header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="pantry-recipes-title">Pantry Inspiration</h2><p class="section-heading__description">Fresh ideas for the ingredients you love.</p></div></header><div class="recipe-grid pantry-recipes__grid"><% for (const recipe of recipes.slice(0,2)) { %><%- include('./src/templates/partials/card.ejs', { recipe, variant: 'compact' }) %><% } %></div></section>
+      <section class="pantry-recipes u-reveal" aria-labelledby="pantry-recipes-title"><header class="section-heading"><div class="section-heading__content"><h2 class="section-heading__title" id="pantry-recipes-title">Pantry Inspiration</h2><p class="section-heading__description">Fresh ideas for the ingredients you love.</p></div></header><div class="recipe-grid pantry-recipes__grid"><% for (const recipe of recipes.slice(0,2)) { %><%- include('./src/templates/partials/card.ejs', { recipe, variant: 'compact' }) %><% } %></div></section>
     </div>
   </div>
 
